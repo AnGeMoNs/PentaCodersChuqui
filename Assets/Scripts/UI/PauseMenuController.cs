@@ -1,29 +1,21 @@
 using UnityEngine;
 using UnityEngine.UI;
 
+// Controla las acciones y sliders dentro del panel de pausa
 public class PauseMenuController : MonoBehaviour
 {
-    #region CLASS_VARIABLES
-
-    [SerializeField] private Slider volumeSlider;
-    [SerializeField] private AudioClip buttonClickClip;
-
-    #endregion
-
-    #region UNITY_METHODS
+    public Slider volumeSlider;
+    public Slider brightnessSlider;
+    public AudioClip buttonClickClip;
 
     private void OnEnable()
     {
-        // Actualiza el slider cada vez que se abre el menu de pausa
+        brightnessSlider = BrightnessSliderFactory.Ensure(brightnessSlider, volumeSlider, OnBrightnessChanged, -66f, 90f);
         if (volumeSlider != null)
-        {
             volumeSlider.SetValueWithoutNotify(AudioManager.Instance.CurrentVolume);
-        }
+        if (brightnessSlider != null)
+            brightnessSlider.SetValueWithoutNotify(DisplaySettings.CurrentBrightness);
     }
-
-    #endregion
-
-    #region CLASS_METHODS
 
     public void ResumeGame()
     {
@@ -43,10 +35,6 @@ public class PauseMenuController : MonoBehaviour
         GameManager.Instance.LoadMainMenu();
     }
 
-    public void OnVolumeChanged(float value)
-    {
-        AudioManager.Instance.SetMasterVolume(value);
-    }
-
-    #endregion
+    public void OnVolumeChanged(float value) => AudioManager.Instance.SetMasterVolume(value);
+    public void OnBrightnessChanged(float value) => DisplaySettings.SetBrightness(value);
 }

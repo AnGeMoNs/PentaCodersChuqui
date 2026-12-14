@@ -3,157 +3,209 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
 
-public class GameManager : GenericSingleton<GameManager>
+// Control principal del flujo de partida, vida, pausa y finales
+public sealed class GameManager : GenericSingleton<GameManager>
 {
-    #region CLASS_VARIABLES
+    public PlayerMovement movement;
+    public PlayerInteraction interaction;
+    public VideoCameraController cameraControl;
+    public GameObject sebastian;
+    public SebastianGhost ghost;
+    public FlickeringLight archiveLight;
+    public Light peacefulLight;
+    public AudioClip childSound;
+    public AudioClip lastSound;
+    public AudioClip defeatSound;
 
-    [Header("Jugador")]
-    [SerializeField] private PlayerMovement playerMovement;
-    [SerializeField] private PlayerInteraction playerInteraction;
-    [SerializeField] private VideoCameraController videoCamera;
+    public const float MaxHealth = 100f;
+    public float CurrentHealth { get; private set; } = MaxHealth;
+    public HidingLocker ActiveLocker { get; private set; }
+    public bool IsPlayerHiding => ActiveLocker != null;
+    public bool IsPaused { get; private set; }
+    public bool IsEnded => ending || defeated;
 
-    [Header("Secuencia Final")]
-    [SerializeField] private GameObject sebastianSilhouette;
-    [SerializeField] private FlickeringLight endingCorridorLight;
-    [SerializeField] private AudioClip childSoundClip;
-    [SerializeField] private AudioClip stingerClip;
-
-    [Header("Escenas")]
-    [SerializeField] private string mainMenuSceneName = "MainMenu";
-
-    private bool _isPaused;
-    private bool _isEnding;
-
-    #endregion
-
-    #region UNITY_METHODS
+    private bool ending;
+    private bool defeated;
+    private float elapsedTime;
+    private int documentsRead;
+    private int timesSpotted;
+    private UIManager ui;
+    private AudioManager audioMgr;
+    private Transform mainCamTransform;
 
     protected override void Initialization()
     {
-        base.Initialization();
         Application.targetFrameRate = 60;
         Time.timeScale = 1f;
-
-        if (sebastianSilhouette != null) sebastianSilhouette.SetActive(false);
-        LockCursor(true);
+        CurrentHealth = MaxHealth;
+        DisplaySettings.ResetCache();
+        DisplaySettings.ApplySavedBrightness();
+        SetGameplayInputEnabled(true);
     }
 
     private void Start()
     {
-        UIManager.Instance.ShowMessage("Hospital Roy H. Glover - Clic derecho: Camara | F: Vision nocturna | E: Interactuar", 5f);
+        ui = UIManager.Instance;
+        audioMgr = AudioManager.Instance;
+        if (Camera.main != null) mainCamTransform = Camera.main.transform;
+
+        ui.UpdateHealth(1f);
+        ui.ShowMessage("01   /   Admisión     ·     Lee la nota de recepción con E.", 5f);
     }
 
     private void Update()
     {
-        if (_isEnding) return;
+        if (!IsPaused && !IsEnded) elapsedTime += Time.deltaTime;
+        if (IsEnded || Keyboard.current == null || !Keyboard.current.escapeKey.wasPressedThisFrame) return;
 
-        if (Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame)
-        {
-            HandleEscapeKey();
-        }
+        // Esc cierra primero cualquier ventana abierta antes de pausar
+        if (ui.IsDocumentOpen) ui.CloseDocumentPanel();
+        else if (ui.IsKeypadOpen) ui.ActiveKeypad.CloseKeypad();
+        else SetPaused(!IsPaused);
     }
 
-    #endregion
-
-    #region CLASS_METHODS
-
-    // Esc cierra el panel que este abierto o pausa el juego
-    private void HandleEscapeKey()
+    private void SetPaused(bool paused)
     {
-        if (UIManager.Instance.IsDocumentOpen)
+        IsPaused = paused;
+        Time.timeScale = paused ? 0f : 1f;
+        ui.ShowPausePanel(paused);
+        SetGameplayInputEnabled(!paused);
+    }
+
+    public void ResumeGame() => SetPaused(false);
+
+    public void SetGameplayInputEnabled(bool active)
+    {
+        movement.enabled = interaction.enabled = cameraControl.enabled = active;
+        Cursor.lockState = active ? CursorLockMode.Locked : CursorLockMode.None;
+        Cursor.visible = !active;
+    }
+
+    public void RegisterDocumentRead() => documentsRead++;
+    public void RegisterSpotted() => timesSpotted++;
+    public void SetActiveLocker(HidingLocker locker) => ActiveLocker = locker;
+
+    // Aplica dano al jugador y dispara derrota si llega a cero
+    public void DamagePlayer(float amount, Transform attacker)
+    {
+        if (IsEnded) return;
+        CurrentHealth = Mathf.Max(0f, CurrentHealth - amount);
+        ui.UpdateHealth(CurrentHealth / MaxHealth);
+        ui.FlashDamage();
+
+        if (CurrentHealth <= 0f)
         {
-            UIManager.Instance.CloseDocumentPanel();
+            TriggerDefeatSequence(attacker);
             return;
         }
 
-        if (UIManager.Instance.IsKeypadOpen && UIManager.Instance.ActiveKeypad != null)
-        {
-            UIManager.Instance.ActiveKeypad.CloseKeypad();
-            return;
-        }
-
-        if (_isPaused) ResumeGame();
-        else PauseGame();
-    }
-
-    public void PauseGame()
-    {
-        _isPaused = true;
-        Time.timeScale = 0f;
-        SetGameplayInputEnabled(false);
-        UIManager.Instance.ShowPausePanel(true);
-    }
-
-    public void ResumeGame()
-    {
-        _isPaused = false;
-        Time.timeScale = 1f;
-        UIManager.Instance.ShowPausePanel(false);
-        SetGameplayInputEnabled(true);
-    }
-
-    // Activa o desactiva los controles del jugador al abrir menus o notas
-    public void SetGameplayInputEnabled(bool enabled)
-    {
-        if (playerMovement != null) playerMovement.enabled = enabled;
-        if (playerInteraction != null) playerInteraction.enabled = enabled;
-        if (videoCamera != null) videoCamera.enabled = enabled;
-        LockCursor(enabled);
-    }
-
-    private void LockCursor(bool locked)
-    {
-        Cursor.lockState = locked ? CursorLockMode.Locked : CursorLockMode.None;
-        Cursor.visible = !locked;
+        audioMgr.PlaySFX(defeatSound != null ? defeatSound : lastSound, 0.7f);
+        ui.ShowMessage(
+            $"¡Sebastián te atacó! ({Mathf.CeilToInt(CurrentHealth)}% de vida restante) — Corre o escóndete.", 3.5f);
     }
 
     public void TriggerEndingSequence()
     {
-        if (_isEnding) return;
-        _isEnding = true;
-        StartCoroutine(EndingSequenceCoroutine());
+        if (IsEnded) return;
+        ending = true;
+        if (ghost != null) ghost.DisableGhost();
+        StartCoroutine(Ending());
     }
 
-    // Secuencia final: sonido infantil, parpadeo de luz, silueta y pantalla de fin
-    private IEnumerator EndingSequenceCoroutine()
+    public void TriggerDefeatSequence(Transform attacker)
     {
-        UIManager.Instance.ShowMessage("Victoria, espera a que continuemos la historia...", 4f);
-        AudioManager.Instance.PlaySFX(childSoundClip, 1f);
+        if (IsEnded) return;
+        defeated = true;
+        if (ghost != null) ghost.EnterAttackState();
+        StartCoroutine(Defeat(attacker));
+    }
 
-        if (endingCorridorLight != null) endingCorridorLight.TriggerIntenseFlicker(3f);
-        if (sebastianSilhouette != null) sebastianSilhouette.SetActive(true);
+    // Secuencia corta cuando Sebastian logra matar al jugador
+    private IEnumerator Defeat(Transform attacker)
+    {
+        cameraControl.LowerCamera();
+        SetGameplayInputEnabled(false);
+        audioMgr.PlaySFX(defeatSound != null ? defeatSound : lastSound, .9f);
 
-        yield return new WaitForSeconds(1.2f);
-        AudioManager.Instance.PlaySFX(stingerClip, 0.9f);
+        if (attacker != null && mainCamTransform != null)
+        {
+            Quaternion start = mainCamTransform.rotation;
+            Vector3 lookPos = attacker.position + Vector3.up * 1.12f;
+            Quaternion target = Quaternion.LookRotation((lookPos - mainCamTransform.position).normalized);
+            for (float t = 0; t < .38f; t += Time.deltaTime)
+            {
+                mainCamTransform.rotation = Quaternion.Slerp(start, target, Mathf.SmoothStep(0, 1, t / .38f));
+                yield return null;
+            }
+        }
+        yield return new WaitForSeconds(1.15f);
+        if (ghost != null) ghost.DisableGhost();
+        ui.ShowDefeatPanel();
+    }
 
+    // Final en la morgue: Sebastian aparece en calma junto a su cuerpo y se desvanece
+    private IEnumerator Ending()
+    {
+        cameraControl.LowerCamera();
+        SetGameplayInputEnabled(false);
+        if (mainCamTransform == null && Camera.main != null) mainCamTransform = Camera.main.transform;
+
+        Quaternion start = mainCamTransform.rotation;
+        Quaternion target = Quaternion.LookRotation(sebastian.transform.position + Vector3.up * 1.05f - mainCamTransform.position);
+        audioMgr.PlaySFX(childSound, .65f);
+        if (archiveLight != null) archiveLight.TriggerIntenseFlicker(1.4f);
+
+        for (float t = 0; t < 1.1f; t += Time.deltaTime)
+        {
+            mainCamTransform.rotation = Quaternion.Slerp(start, target, Mathf.SmoothStep(0, 1, t / 1.1f));
+            yield return null;
+        }
+
+        sebastian.SetActive(true);
+        Vector3 startPos = sebastian.transform.position;
+        var endAnim = sebastian.GetComponentInChildren<SebastianAnimator>(true);
+        if (endAnim != null)
+        {
+            endAnim.lookTarget = mainCamTransform;
+            endAnim.DissolveAmount = 1f;
+            endAnim.SetMode(SebastianAnimator.PoseMode.Ending);
+        }
+
+        // Aparece de a poco mientras sube la luz calida sobre la mesa
+        for (float t = 0; t < 1.2f; t += Time.deltaTime)
+        {
+            float p = Mathf.SmoothStep(0, 1, t / 1.2f);
+            if (endAnim != null) endAnim.DissolveAmount = 1f - p;
+            if (peacefulLight != null) peacefulLight.intensity = Mathf.Lerp(0f, 2.6f, p);
+            yield return null;
+        }
+
+        ui.ShowMessage("El alma de Sebastián por fin puede descansar en paz.", 4f);
+        audioMgr.PlaySFX(lastSound, .6f);
         yield return new WaitForSeconds(1.6f);
 
-        if (sebastianSilhouette != null) sebastianSilhouette.SetActive(false);
-        if (endingCorridorLight != null) endingCorridorLight.SetForcedOff(true);
+        // Sube despacio y se disuelve para cerrar la historia
+        for (float t = 0; t < 2.4f; t += Time.deltaTime)
+        {
+            float p = Mathf.SmoothStep(0, 1, t / 2.4f);
+            sebastian.transform.position = startPos + Vector3.up * (0.55f * p);
+            if (endAnim != null) endAnim.DissolveAmount = p;
+            if (peacefulLight != null) peacefulLight.intensity = Mathf.Lerp(2.6f, 0.4f, p);
+            yield return null;
+        }
 
-        yield return new WaitForSeconds(0.8f);
-
-        SetGameplayInputEnabled(false);
-        UIManager.Instance.ShowEndingPanel();
+        sebastian.SetActive(false);
+        if (archiveLight != null) archiveLight.SetForcedOff(true);
+        yield return new WaitForSeconds(.7f);
+        ui.ShowEndingPanel(elapsedTime, documentsRead, timesSpotted, Mathf.CeilToInt(CurrentHealth));
     }
 
-    public void RestartLevel()
+    public void RestartLevel() => Load(SceneManager.GetActiveScene().name);
+    public void LoadMainMenu() => Load("MainMenu");
+
+    private static void Load(string scene)
     {
         Time.timeScale = 1f;
-        SceneManager.LoadScene(SceneManager.GetActiveScene().name);
+        SceneManager.LoadScene(scene);
     }
-
-    public void LoadMainMenu()
-    {
-        Time.timeScale = 1f;
-        SceneManager.LoadScene(mainMenuSceneName);
-    }
-
-    #endregion
-
-    #region GET_SET
-
-    public bool IsPaused => _isPaused;
-
-    #endregion
 }

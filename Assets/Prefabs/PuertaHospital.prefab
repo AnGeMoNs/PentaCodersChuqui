@@ -286,6 +286,6 @@ MonoBehaviour:
   openAngle: 95
   openSpeed: 3
   isLocked: 0
-  lockedMessage: "Puerta bloqueada. Ingresa el c\xF3digo en el teclado num\xE9rico."
+  lockedMessage: Puerta bloqueada. Ingresa el codigo en el teclado numerico.
   openClip: {fileID: 8300000, guid: f965c658a11b71843bd8d9abc206c321, type: 3}
   lockedClip: {fileID: 8300000, guid: 1e1e3d5c05d5442458f3b9db20fe1cdf, type: 3}

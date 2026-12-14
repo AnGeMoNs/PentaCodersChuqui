@@ -1,45 +1,19 @@
 using UnityEngine;
 
-public class HiddenCode : MonoBehaviour
+// Texto oculto en la pared que solo se ve al activar la vision nocturna
+public sealed class HiddenCode : MonoBehaviour
 {
-    #region CLASS_VARIABLES
-
-    [SerializeField] private GameObject[] visualElements;
-    private Renderer[] _cachedRenderers;
-
-    #endregion
-
-    #region UNITY_METHODS
+    private GameObject label;
 
     private void Awake()
     {
-        // Guardamos los renderers al inicio y ocultamos la pista a simple vista
-        _cachedRenderers = GetComponentsInChildren<Renderer>(true);
+        label = transform.GetChild(0).gameObject;
         SetRevealed(false);
     }
 
-    #endregion
-
-    #region CLASS_METHODS
-
-    // Se llama desde NightVisionController al prender o apagar la vision nocturna
     public void SetRevealed(bool revealed)
     {
-        if (visualElements != null && visualElements.Length > 0)
-        {
-            for (int i = 0; i < visualElements.Length; i++)
-            {
-                if (visualElements[i] != null) visualElements[i].SetActive(revealed);
-            }
-            return;
-        }
-
-        if (_cachedRenderers == null) return;
-        for (int i = 0; i < _cachedRenderers.Length; i++)
-        {
-            if (_cachedRenderers[i] != null) _cachedRenderers[i].enabled = revealed;
-        }
+        if (label == null) label = transform.GetChild(0).gameObject;
+        if (label.activeSelf != revealed) label.SetActive(revealed);
     }
-
-    #endregion
 }

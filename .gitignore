@@ -40,3 +40,8 @@ sysinfo.txt
 *.unitypackage
 *.app
 crashlytics-build.properties
+
+# Ajustes locales de editores
+.vscode/
+.DS_Store
+Recorrido.log

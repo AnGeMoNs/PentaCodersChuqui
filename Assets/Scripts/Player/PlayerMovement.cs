@@ -1,11 +1,10 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 
+// Movimiento en primera persona: caminar, correr con estamina, agacharse y mirar desde un casillero
 [RequireComponent(typeof(CharacterController))]
 public class PlayerMovement : MonoBehaviour
 {
-    #region CLASS_VARIABLES
-
     [Header("Velocidades")]
     [SerializeField] private float walkSpeed = 2.7f;
     [SerializeField] private float runSpeed = 5.0f;
@@ -19,7 +18,7 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField] private float minStaminaToRun = 25f;
 
     [Header("Camara y Mouse")]
-    [SerializeField] private Transform cameraHolder;
+    public Transform cameraHolder;
     [SerializeField] private float mouseSensitivity = 0.12f;
     [SerializeField] private float maxLookAngle = 80f;
 
@@ -31,13 +30,15 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField] private float crouchSpeedLerp = 8f;
 
     [Header("Sonidos")]
-    [SerializeField] private AudioSource footstepSource;
-    [SerializeField] private AudioClip[] footstepClips;
-    [SerializeField] private AudioClip tiredClip;
+    public AudioSource footstepSource;
+    public AudioClip[] footstepClips;
+    public AudioClip tiredClip;
     [SerializeField] private float walkStepTime = 0.52f;
     [SerializeField] private float runStepTime = 0.32f;
 
     private CharacterController _controller;
+    private UIManager _ui;
+    private AudioManager _audio;
     private float _verticalVelocity;
     private float _pitch;
     private float _stepTimer;
@@ -46,10 +47,9 @@ public class PlayerMovement : MonoBehaviour
     private bool _isRunning;
     private bool _isCrouching;
     private bool _isExhausted;
-
-    #endregion
-
-    #region UNITY_METHODS
+    private bool _isHiding;
+    private float _hideBaseYaw;
+    private float _hideYawOffset;
 
     private void Awake()
     {
@@ -60,34 +60,71 @@ public class PlayerMovement : MonoBehaviour
 
     private void Start()
     {
-        UIManager.Instance.UpdateStamina(1f, false);
+        _ui = UIManager.Instance;
+        _audio = AudioManager.Instance;
+        _ui.UpdateStamina(1f, false);
     }
 
     private void Update()
     {
         RotateView();
+        if (_isHiding)
+        {
+            _isRunning = false;
+            if (cameraHolder != null)
+            {
+                _currentCamY = Mathf.Lerp(_currentCamY, 1.58f, crouchSpeedLerp * Time.deltaTime);
+                cameraHolder.localPosition = new Vector3(0f, _currentCamY, 0f);
+            }
+            UpdateStamina();
+            return;
+        }
         UpdateCrouch();
         MovePlayer();
         UpdateStamina();
     }
 
-    #endregion
+    // Bloquea el desplazamiento al esconderse y deja mirar solo hacia la puerta del casillero
+    public void SetHiding(bool hiding, Vector3 lookForward)
+    {
+        _isHiding = hiding;
+        _isRunning = false;
+        _isCrouching = false;
+        if (hiding)
+        {
+            Vector3 flat = lookForward;
+            flat.y = 0f;
+            if (flat.sqrMagnitude > 0.001f)
+                _hideBaseYaw = Quaternion.LookRotation(flat.normalized, Vector3.up).eulerAngles.y;
+            _hideYawOffset = 0f;
+            _pitch = Mathf.Clamp(_pitch, -22f, 22f);
+            if (_controller != null)
+            {
+                _controller.height = standHeight;
+                _controller.center = new Vector3(0f, standHeight * 0.5f, 0f);
+            }
+        }
+    }
 
-    #region CLASS_METHODS
-
-    // Mueve la camara con el mouse y limita el angulo vertical
     private void RotateView()
     {
         if (Mouse.current == null || cameraHolder == null) return;
 
         Vector2 delta = Mouse.current.delta.ReadValue() * mouseSensitivity;
-        transform.Rotate(0f, delta.x, 0f);
+        if (_isHiding)
+        {
+            _hideYawOffset = Mathf.Clamp(_hideYawOffset + delta.x, -42f, 42f);
+            transform.eulerAngles = new Vector3(0f, _hideBaseYaw + _hideYawOffset, 0f);
+            _pitch = Mathf.Clamp(_pitch - delta.y, -22f, 22f);
+            cameraHolder.localEulerAngles = new Vector3(_pitch, 0f, 0f);
+            return;
+        }
 
+        transform.Rotate(0f, delta.x, 0f);
         _pitch = Mathf.Clamp(_pitch - delta.y, -maxLookAngle, maxLookAngle);
         cameraHolder.localEulerAngles = new Vector3(_pitch, 0f, 0f);
     }
 
-    // Baja la altura del collider y de la camara cuando se mantiene Ctrl
     private void UpdateCrouch()
     {
         Keyboard kb = Keyboard.current;
@@ -95,15 +132,13 @@ public class PlayerMovement : MonoBehaviour
 
         bool crouchInput = kb.leftCtrlKey.isPressed || kb.rightCtrlKey.isPressed;
 
-        // No levantarse si hay algo justo encima de la cabeza
+        // Si hay techo bajo arriba no deja levantarse
         if (!crouchInput && _isCrouching)
         {
             Vector3 origin = transform.position + Vector3.up * crouchHeight;
             float dist = standHeight - crouchHeight;
             if (Physics.SphereCast(origin, _controller.radius * 0.85f, Vector3.up, out _, dist, ~0, QueryTriggerInteraction.Ignore))
-            {
                 crouchInput = true;
-            }
         }
 
         _isCrouching = crouchInput;
@@ -118,39 +153,25 @@ public class PlayerMovement : MonoBehaviour
         float targetCamY = _isCrouching ? crouchCameraY : standCameraY;
         _currentCamY = Mathf.Lerp(_currentCamY, targetCamY, crouchSpeedLerp * Time.deltaTime);
         if (cameraHolder != null)
-        {
             cameraHolder.localPosition = new Vector3(0f, _currentCamY, 0f);
-        }
     }
 
-    // Lee WASD, calcula la velocidad segun estado y aplica gravedad
     private void MovePlayer()
     {
         Keyboard kb = Keyboard.current;
         if (kb == null) return;
 
-        float x = 0f;
-        float z = 0f;
-        if (kb.dKey.isPressed) x += 1f;
-        if (kb.aKey.isPressed) x -= 1f;
-        if (kb.wKey.isPressed) z += 1f;
-        if (kb.sKey.isPressed) z -= 1f;
+        float x = kb.dKey.ReadValue() - kb.aKey.ReadValue();
+        float z = kb.wKey.ReadValue() - kb.sKey.ReadValue();
+        Vector3 dir = (transform.right * x + transform.forward * z).normalized;
 
-        Vector3 dir = transform.right * x + transform.forward * z;
-        if (dir.sqrMagnitude > 1f) dir.Normalize();
-
-        // Solo corre hacia adelante y si no esta agachado ni cansado
         bool wantsRun = (kb.leftShiftKey.isPressed || kb.rightShiftKey.isPressed) && z > 0f && !_isCrouching;
         _isRunning = wantsRun && !_isExhausted && _currentStamina > 0f;
 
-        float speed = walkSpeed;
-        if (_isCrouching) speed = crouchSpeed;
-        else if (_isRunning) speed = runSpeed;
+        float speed = _isCrouching ? crouchSpeed : (_isRunning ? runSpeed : walkSpeed);
 
         if (_controller.isGrounded && _verticalVelocity < 0f)
-        {
             _verticalVelocity = -2f;
-        }
         _verticalVelocity += gravity * Time.deltaTime;
 
         Vector3 velocity = dir * speed;
@@ -160,34 +181,20 @@ public class PlayerMovement : MonoBehaviour
         PlayFootsteps(dir.sqrMagnitude > 0.05f && _controller.isGrounded);
     }
 
-    // Gasta estamina al correr y la regenera al caminar o estar quieto
     private void UpdateStamina()
     {
-        if (_isRunning)
+        if (!_isRunning && _currentStamina >= maxStamina) return;
+        float rate = _isRunning ? -staminaDrain : staminaRegen;
+        _currentStamina = Mathf.Clamp(_currentStamina + rate * Time.deltaTime, 0, maxStamina);
+        if (_currentStamina <= 0f && !_isExhausted)
         {
-            _currentStamina -= staminaDrain * Time.deltaTime;
-            if (_currentStamina <= 0f)
-            {
-                _currentStamina = 0f;
-                _isExhausted = true;
-                if (tiredClip != null) AudioManager.Instance.PlaySFX(tiredClip, 0.7f);
-                UIManager.Instance.ShowMessage("Sin estamina. Espera para volver a correr.", 2f);
-            }
+            _isExhausted = true;
+            _audio.PlaySFX(tiredClip, .7f);
+            _ui.ShowMessage("Descansa antes de volver a correr.", 2f);
         }
-        else if (_currentStamina < maxStamina)
-        {
-            _currentStamina += staminaRegen * Time.deltaTime;
-            if (_currentStamina >= minStaminaToRun)
-            {
-                _isExhausted = false;
-            }
-            if (_currentStamina > maxStamina)
-            {
-                _currentStamina = maxStamina;
-            }
-        }
+        if (_currentStamina >= minStaminaToRun) _isExhausted = false;
 
-        UIManager.Instance.UpdateStamina(_currentStamina / maxStamina, _isExhausted);
+        _ui.UpdateStamina(_currentStamina / maxStamina, _isExhausted);
     }
 
     private void PlayFootsteps(bool moving)
@@ -210,13 +217,8 @@ public class PlayerMovement : MonoBehaviour
         }
     }
 
-    #endregion
-
-    #region GET_SET
-
     public bool IsRunning => _isRunning;
     public bool IsCrouching => _isCrouching;
+    public bool IsHiding => _isHiding;
     public float StaminaNormalized => _currentStamina / maxStamina;
-
-    #endregion
 }

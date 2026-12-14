@@ -1,50 +1,42 @@
 using UnityEngine;
 using UnityEngine.Rendering;
 
+// Controla el filtro verde de vision nocturna, la luz infrarroja y las pistas ocultas
 public class NightVisionController : MonoBehaviour
 {
-    #region CLASS_VARIABLES
-
     [Header("Referencias")]
-    [SerializeField] private CameraBattery battery;
-    [SerializeField] private Volume nightVisionVolume;
-    [SerializeField] private Light infraredLight;
-    [SerializeField] private HiddenCode[] hiddenCodes;
+    public CameraBattery battery;
+    public Volume nightVisionVolume;
+    public Light infraredLight;
+    public HiddenCode[] hiddenCodes;
 
     [Header("Niebla")]
-    [SerializeField] private float normalFogDensity = 0.08f;
+    [SerializeField] private float normalFogDensity = 0.066f;
     [SerializeField] private float nightVisionFogDensity = 0.025f;
 
     [Header("Sonidos")]
-    [SerializeField] private AudioSource audioSource;
-    [SerializeField] private AudioClip turnOnClip;
-    [SerializeField] private AudioClip turnOffClip;
-    [SerializeField] private AudioClip noBatteryClip;
+    public AudioSource audioSource;
+    public AudioClip turnOnClip;
+    public AudioClip turnOffClip;
+    public AudioClip noBatteryClip;
 
+    private UIManager _ui;
     private bool _isActive;
-
-    #endregion
-
-    #region UNITY_METHODS
 
     private void Start()
     {
+        _ui = UIManager.Instance;
         ApplyNightVision(false);
     }
 
     private void Update()
     {
-        // Si se acaba la pila mientras esta activa, se apaga sola
         if (_isActive && !battery.HasCharge)
         {
             TurnOff();
-            UIManager.Instance.ShowMessage("Bateria agotada. Busca pilas en el hospital.", 3f);
+            _ui.ShowMessage("Batería agotada. Espera unos segundos o busca una pila.", 3f);
         }
     }
-
-    #endregion
-
-    #region CLASS_METHODS
 
     public void Toggle()
     {
@@ -57,7 +49,7 @@ public class NightVisionController : MonoBehaviour
         if (!battery.HasCharge)
         {
             if (audioSource != null && noBatteryClip != null) audioSource.PlayOneShot(noBatteryClip);
-            UIManager.Instance.ShowMessage("Sin bateria en la camara.", 2.5f);
+            _ui.ShowMessage("Sin batería en la cámara.", 2.5f);
             return;
         }
 
@@ -73,7 +65,7 @@ public class NightVisionController : MonoBehaviour
         ApplyNightVision(false);
     }
 
-    // Prende o apaga el filtro verde URP, la luz infrarroja, el gasto de bateria y las pistas ocultas
+    // Enciende o apaga todo el paquete de vision nocturna de una sola vez
     private void ApplyNightVision(bool active)
     {
         _isActive = active;
@@ -84,7 +76,7 @@ public class NightVisionController : MonoBehaviour
         RenderSettings.fogDensity = active ? nightVisionFogDensity : normalFogDensity;
 
         if (battery != null) battery.SetDraining(active);
-        UIManager.Instance.ShowNightVisionOverlay(active);
+        if (_ui != null) _ui.ShowNightVisionOverlay(active);
 
         if (hiddenCodes == null) return;
         for (int i = 0; i < hiddenCodes.Length; i++)
@@ -93,11 +85,5 @@ public class NightVisionController : MonoBehaviour
         }
     }
 
-    #endregion
-
-    #region GET_SET
-
     public bool IsActive => _isActive;
-
-    #endregion
 }

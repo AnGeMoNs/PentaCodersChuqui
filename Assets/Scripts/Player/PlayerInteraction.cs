@@ -1,71 +1,63 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-public class PlayerInteraction : MonoBehaviour
+// Lanza un rayo desde la camara para detectar objetos interactuables con E
+public sealed class PlayerInteraction : MonoBehaviour
 {
-    #region CLASS_VARIABLES
-
-    [SerializeField] private Transform playerCamera;
+    public Transform playerCamera;
     [SerializeField] private float interactDistance = 2.6f;
     [SerializeField] private LayerMask interactionLayers = ~0;
 
-    private Interactable _currentTarget;
-    private Interactable _lastShownTarget;
-    private int _enabledFrame;
+    private Interactable current;
+    private UIManager ui;
+    private GameManager game;
+    private int enabledFrame;
 
-    #endregion
+    // Evita usar la misma tecla E con la que recien cerraste una nota
+    private void OnEnable() => enabledFrame = Time.frameCount;
 
-    #region UNITY_METHODS
-
-    private void OnEnable()
+    private void Start()
     {
-        // Evita que la misma tecla E que cerro un panel vuelva a abrirlo en ese frame
-        _enabledFrame = Time.frameCount;
-        _lastShownTarget = null;
+        ui = UIManager.Instance;
+        game = GameManager.Instance;
+    }
+
+    private void OnDisable()
+    {
+        current = null;
+        if (ui != null) ui.HideInteractionText();
     }
 
     private void Update()
     {
-        CheckRaycast();
-
-        if (_currentTarget == null || Time.frameCount == _enabledFrame) return;
-
-        if (Keyboard.current != null && Keyboard.current.eKey.wasPressedThisFrame)
+        if (game != null && game.IsPlayerHiding)
         {
-            _currentTarget.Interact(this);
-            _lastShownTarget = null;
+            current = null;
+            return;
         }
+
+        Interactable target = LookAtTarget();
+        if (current != target)
+        {
+            current = target;
+            if (current == null) ui.HideInteractionText();
+            else ui.ShowInteractionText("[E] " + current.GetInteractionText());
+        }
+
+        if (current == null || Time.frameCount == enabledFrame) return;
+        if (Keyboard.current == null || !Keyboard.current.eKey.wasPressedThisFrame) return;
+
+        ui.HideInteractionText();
+        current = null;
+        target.Interact(this);
     }
 
-    #endregion
-
-    #region CLASS_METHODS
-
-    // Tira un rayo desde el centro de la camara para detectar objetos interactuables
-    private void CheckRaycast()
+    private Interactable LookAtTarget()
     {
-        _currentTarget = null;
+        if (playerCamera == null) return null;
+        if (!Physics.Raycast(playerCamera.position, playerCamera.forward, out RaycastHit hit, interactDistance, interactionLayers, QueryTriggerInteraction.Ignore))
+            return null;
 
-        if (playerCamera != null &&
-            Physics.Raycast(playerCamera.position, playerCamera.forward, out RaycastHit hit, interactDistance, interactionLayers, QueryTriggerInteraction.Ignore))
-        {
-            _currentTarget = hit.collider.GetComponentInParent<Interactable>();
-        }
-
-        // Actualiza el texto en pantalla solo si cambio el objeto apuntado
-        if (_currentTarget != _lastShownTarget)
-        {
-            _lastShownTarget = _currentTarget;
-            if (_currentTarget != null)
-            {
-                UIManager.Instance.ShowInteractionText("[E] " + _currentTarget.GetInteractionText());
-            }
-            else
-            {
-                UIManager.Instance.HideInteractionText();
-            }
-        }
+        return hit.collider.GetComponentInParent<Interactable>();
     }
-
-    #endregion
 }

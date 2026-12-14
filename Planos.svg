@@ -1,0 +1,321 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="2340" viewBox="0 0 1200 2340" role="img" aria-labelledby="title desc" xml:lang="es">
+<title id="title">Hospital Roy H. Glover · Planos de los tres pisos</title>
+<desc id="desc">Desde Recepción cruza Enfermería y sube por la escalera A. En Mantenimiento, visita los dos paneles y vuelve con la llave del depósito a Guardia. Sube por la escalera B, cruza Pediatría y sigue el pasillo norte hasta el archivo clínico.</desc>
+<defs>
+ <pattern id="grid" width="28" height="28" patternUnits="userSpaceOnUse" x="24" y="2">
+  <path d="M28 0 H0 V28" stroke="#b4c0ac" fill="none" stroke-width=".9" opacity=".42"/>
+ </pattern>
+</defs>
+<rect x="0" y="0" width="1200" height="2340" fill="#f4efe0"/>
+<rect x="0" y="0" width="1200" height="2340" fill="url(#grid)"/>
+<rect x="0" y="0" width="1200" height="131" fill="#173E3D"/>
+<rect x="0" y="131" width="1200" height="5" fill="#d98753"/>
+<rect x="95" y="32" width="24" height="67" fill="#d98753"/>
+<rect x="73" y="54" width="68" height="23" fill="#d98753"/>
+<text x="171" y="53" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" text-anchor="start" letter-spacing="3" fill="#b5ccc1">ECOS DE CHUQUICAMATA</text>
+<text x="168" y="102" font-family="Georgia, Times New Roman, serif" font-size="47" font-weight="400" text-anchor="start" letter-spacing="0" fill="#fffaf0">Hospital Roy H. Glover</text>
+<text x="1120" y="61" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" text-anchor="end" letter-spacing="1.85" fill="#fffaf0">PLANO DE RECORRIDO</text>
+<text x="1120" y="94" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" text-anchor="end" letter-spacing="0" fill="#bdd2c6">Tres pisos  /  Dos escaleras</text>
+<g id="admision">
+<text x="134" y="287" font-family="Georgia, Times New Roman, serif" font-size="92" font-weight="400" text-anchor="start" letter-spacing="0" fill="#AC4C29">01</text>
+<path d="M260 218L260 293" stroke="#96a69a" stroke-width="1.5" fill="none" />
+<text x="285" y="236" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" text-anchor="start" letter-spacing="0" fill="#4C6964">P I S O</text>
+<text x="284" y="284" font-family="Arial, Helvetica, sans-serif" font-size="43" font-weight="700" text-anchor="start" letter-spacing="0" fill="#173E3D">Admisión</text>
+<text x="137" y="333" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="400" text-anchor="start" letter-spacing="0" fill="#4C6964">Lee la nota de recepción.</text>
+<text x="137" y="364" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="400" text-anchor="start" letter-spacing="0" fill="#4C6964">Busca la pista en Enfermería.</text>
+<g transform="translate(920 416.4) rotate(0)">
+<rect x="-78.4" y="-239.4" width="156.8" height="239.4" fill="#e4e8d9"/>
+<path d="M-78.4 0 V-239.4 H78.4 V0" stroke="#173E3D" stroke-width="5" fill="none" />
+<path d="M-76 -67.2L76 -67.2" stroke="#82988b" stroke-width="1.5" fill="none" />
+<path d="M-76 -76.53L76 -76.53" stroke="#82988b" stroke-width="1.5" fill="none" />
+<path d="M-76 -85.87L76 -85.87" stroke="#82988b" stroke-width="1.5" fill="none" />
+<path d="M-76 -95.2L76 -95.2" stroke="#82988b" stroke-width="1.5" fill="none" />
+<path d="M-76 -104.53L76 -104.53" stroke="#82988b" stroke-width="1.5" fill="none" />
+<path d="M-76 -113.87L76 -113.87" stroke="#82988b" stroke-width="1.5" fill="none" />
+<path d="M-76 -123.2L76 -123.2" stroke="#82988b" stroke-width="1.5" fill="none" />
+<path d="M-76 -132.53L76 -132.53" stroke="#82988b" stroke-width="1.5" fill="none" />
+<path d="M-76 -141.87L76 -141.87" stroke="#82988b" stroke-width="1.5" fill="none" />
+<path d="M-76 -151.2L76 -151.2" stroke="#82988b" stroke-width="1.5" fill="none" />
+<path d="M-76 -160.53L76 -160.53" stroke="#82988b" stroke-width="1.5" fill="none" />
+<path d="M-76 -169.87L76 -169.87" stroke="#82988b" stroke-width="1.5" fill="none" />
+<path d="M-76 -179.2L76 -179.2" stroke="#82988b" stroke-width="1.5" fill="none" />
+<path d="M0 -67.2 V-179.2" stroke="#173E3D" stroke-width="5" fill="none" />
+<path d="M-77 -67.2 H0" stroke="#173E3D" stroke-width="4" fill="none" />
+<path d="M0 0 V-30 Q0 -39 9 -39 H29 Q38 -39 38 -48 V-190 Q38 -207 21 -207 H-21 Q-38 -207 -38 -190 V-100" stroke="#AC4C29" stroke-width="4.2" fill="none" stroke-linecap="round" stroke-dasharray="9 9"/>
+<path d="M-47 -108 L-38 -96 -29 -108 M29 -136 L38 -148 47 -136" stroke="#AC4C29" stroke-width="4.4" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<g transform="translate(920 416.4) rotate(0)">
+<path d="M-28 0 V-56" stroke="#AC4C29" stroke-width="5" fill="none" />
+<path d="M-28 -56 A56 56 0 0 1 28 0" stroke="#AC4C29" stroke-width="2" fill="none" />
+<circle cx="-28" cy="0" r="4.2" fill="#AC4C29" stroke="none" stroke-width="0"/>
+</g>
+<path d="M850 329.6L789 329.6" stroke="#4C6964" stroke-width="1.4" fill="none" />
+<circle cx="850" cy="329.6" r="3" fill="#4C6964" stroke="none" stroke-width="0"/>
+<text x="772" y="321.6" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" text-anchor="end" letter-spacing="1.4" fill="#4C6964">ESCALERA A</text>
+<text x="772" y="350.6" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" text-anchor="end" letter-spacing="0" fill="#AC4C29">Sube al piso 2</text>
+<rect x="136" y="416.4" width="224" height="179.2" fill="#d0ded2"/>
+<rect x="360" y="450" width="224" height="112" fill="#fffaf0"/>
+<rect x="584" y="416.4" width="224" height="179.2" fill="#e4e8d9"/>
+<rect x="808" y="416.4" width="224" height="179.2" fill="#fffaf0"/>
+<path d="M360 416.4 L136 416.4 L136 595.6 L360 595.6" stroke="#173E3D" stroke-width="5" fill="none" stroke-linecap="square"/>
+<path d="M584 595.6 L1032 595.6 L1032 416.4 L948 416.4" stroke="#173E3D" stroke-width="5" fill="none" stroke-linecap="square"/>
+<path d="M584 416.4 L892 416.4" stroke="#173E3D" stroke-width="5" fill="none" stroke-linecap="square"/>
+<path d="M360 562 L584 562" stroke="#173E3D" stroke-width="5" fill="none" stroke-linecap="square"/>
+<path d="M360 450 L584 450" stroke="#173E3D" stroke-width="5" fill="none" stroke-linecap="square"/>
+<path d="M360 595.6 L360 539.6" stroke="#173E3D" stroke-width="5" fill="none" stroke-linecap="square"/>
+<path d="M360 472.4 L360 416.4" stroke="#173E3D" stroke-width="5" fill="none" stroke-linecap="square"/>
+<path d="M584 595.6 L584 539.6" stroke="#173E3D" stroke-width="5" fill="none" stroke-linecap="square"/>
+<path d="M584 472.4 L584 416.4" stroke="#173E3D" stroke-width="5" fill="none" stroke-linecap="square"/>
+<path d="M808 595.6 L808 539.6" stroke="#173E3D" stroke-width="5" fill="none" stroke-linecap="square"/>
+<path d="M808 472.4 L808 416.4" stroke="#173E3D" stroke-width="5" fill="none" stroke-linecap="square"/>
+<path d="M192 506 L920 506 L920 416.4" stroke="#AC4C29" stroke-width="4.2" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="9 9"/>
+<g transform="translate(318.0 506) rotate(0) scale(1)">
+<path d="M-9 -9 L3 0 -9 9" stroke="#AC4C29" stroke-width="4.7" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<g transform="translate(500 506) rotate(0) scale(1)">
+<path d="M-9 -9 L3 0 -9 9" stroke="#AC4C29" stroke-width="4.7" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<g transform="translate(640 506) rotate(0) scale(1)">
+<path d="M-9 -9 L3 0 -9 9" stroke="#AC4C29" stroke-width="4.7" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<g transform="translate(836 506) rotate(0) scale(1)">
+<path d="M-9 -9 L3 0 -9 9" stroke="#AC4C29" stroke-width="4.7" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<g transform="translate(920 466.8) rotate(-90) scale(1)">
+<path d="M-9 -9 L3 0 -9 9" stroke="#AC4C29" stroke-width="4.7" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<circle cx="192" cy="506" r="13" fill="#AC4C29" stroke="#fffaf0" stroke-width="3"/>
+<circle cx="192" cy="506" r="4" fill="#fffaf0" stroke="none" stroke-width="0"/>
+<text x="193.4" y="540.72" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" text-anchor="middle" letter-spacing="1.1" fill="#AC4C29">INICIO</text>
+<text x="248" y="461.76" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" text-anchor="middle" letter-spacing="0" fill="#173E3D">Recepción</text>
+<text x="472" y="482.76" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" text-anchor="middle" letter-spacing="0" fill="#173E3D">Pasillo</text>
+<text x="696" y="461.76" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" text-anchor="middle" letter-spacing="0" fill="#173E3D">Enfermería</text>
+<text x="696" y="557.52" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" text-anchor="middle" letter-spacing="0" fill="#4C6964">Pista del código</text>
+<text x="920" y="546.04" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" text-anchor="middle" letter-spacing="0" fill="#173E3D">Control</text>
+<text x="920" y="572.36" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" text-anchor="middle" letter-spacing="0" fill="#4C6964">Teclado</text>
+</g>
+<path d="M82 632L1118 632" stroke="#93a699" stroke-width="1.8" fill="none" />
+<rect x="79" y="629" width="6" height="6" fill="#4C6964"/>
+<rect x="1115" y="629" width="6" height="6" fill="#4C6964"/>
+<g id="mantenimiento">
+<text x="134" y="775" font-family="Georgia, Times New Roman, serif" font-size="92" font-weight="400" text-anchor="start" letter-spacing="0" fill="#AC4C29">02</text>
+<path d="M260 706L260 781" stroke="#96a69a" stroke-width="1.5" fill="none" />
+<text x="285" y="724" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" text-anchor="start" letter-spacing="0" fill="#4C6964">P I S O</text>
+<text x="284" y="772" font-family="Arial, Helvetica, sans-serif" font-size="43" font-weight="700" text-anchor="start" letter-spacing="0" fill="#173E3D">Mantenimiento</text>
+<text x="137" y="821" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="400" text-anchor="start" letter-spacing="0" fill="#4C6964">Activa los dos paneles y recoge la llave.</text>
+<text x="137" y="852" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="400" text-anchor="start" letter-spacing="0" fill="#4C6964">Regresa al puesto de guardia.</text>
+<g transform="translate(920 908.4) rotate(0)">
+<rect x="-78.4" y="-239.4" width="156.8" height="239.4" fill="#e4e8d9"/>
+<path d="M-78.4 0 V-239.4 H78.4 V0" stroke="#173E3D" stroke-width="5" fill="none" />
+<path d="M-76 -67.2L76 -67.2" stroke="#82988b" stroke-width="1.5" fill="none" />
+<path d="M-76 -76.53L76 -76.53" stroke="#82988b" stroke-width="1.5" fill="none" />
+<path d="M-76 -85.87L76 -85.87" stroke="#82988b" stroke-width="1.5" fill="none" />
+<path d="M-76 -95.2L76 -95.2" stroke="#82988b" stroke-width="1.5" fill="none" />
+<path d="M-76 -104.53L76 -104.53" stroke="#82988b" stroke-width="1.5" fill="none" />
+<path d="M-76 -113.87L76 -113.87" stroke="#82988b" stroke-width="1.5" fill="none" />
+<path d="M-76 -123.2L76 -123.2" stroke="#82988b" stroke-width="1.5" fill="none" />
+<path d="M-76 -132.53L76 -132.53" stroke="#82988b" stroke-width="1.5" fill="none" />
+<path d="M-76 -141.87L76 -141.87" stroke="#82988b" stroke-width="1.5" fill="none" />
+<path d="M-76 -151.2L76 -151.2" stroke="#82988b" stroke-width="1.5" fill="none" />
+<path d="M-76 -160.53L76 -160.53" stroke="#82988b" stroke-width="1.5" fill="none" />
+<path d="M-76 -169.87L76 -169.87" stroke="#82988b" stroke-width="1.5" fill="none" />
+<path d="M-76 -179.2L76 -179.2" stroke="#82988b" stroke-width="1.5" fill="none" />
+<path d="M0 -67.2 V-179.2" stroke="#173E3D" stroke-width="5" fill="none" />
+<path d="M0 -67.2 H77" stroke="#173E3D" stroke-width="4" fill="none" />
+<path d="M38 -143 V-190 Q38 -207 21 -207 H-21 Q-38 -207 -38 -190 V-48 Q-38 -39 -29 -39 H-9 Q0 -39 0 -30 V0" stroke="#AC4C29" stroke-width="4.2" fill="none" stroke-linecap="round" stroke-dasharray="9 9"/>
+<path d="M-47 -131 L-38 -119 -29 -131" stroke="#AC4C29" stroke-width="4.4" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<path d="M850 821.6L789 821.6" stroke="#4C6964" stroke-width="1.4" fill="none" />
+<circle cx="850" cy="821.6" r="3" fill="#4C6964" stroke="none" stroke-width="0"/>
+<text x="772" y="813.6" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" text-anchor="end" letter-spacing="1.4" fill="#4C6964">ESCALERA A</text>
+<text x="772" y="842.6" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" text-anchor="end" letter-spacing="0" fill="#AC4C29">Desde el piso 1</text>
+<g transform="translate(472 1087.6) rotate(180)">
+<rect x="-78.4" y="-239.4" width="156.8" height="239.4" fill="#e4e8d9"/>
+<path d="M-78.4 0 V-239.4 H78.4 V0" stroke="#173E3D" stroke-width="5" fill="none" />
+<path d="M-76 -67.2L76 -67.2" stroke="#82988b" stroke-width="1.5" fill="none" />
+<path d="M-76 -76.53L76 -76.53" stroke="#82988b" stroke-width="1.5" fill="none" />
+<path d="M-76 -85.87L76 -85.87" stroke="#82988b" stroke-width="1.5" fill="none" />
+<path d="M-76 -95.2L76 -95.2" stroke="#82988b" stroke-width="1.5" fill="none" />
+<path d="M-76 -104.53L76 -104.53" stroke="#82988b" stroke-width="1.5" fill="none" />
+<path d="M-76 -113.87L76 -113.87" stroke="#82988b" stroke-width="1.5" fill="none" />
+<path d="M-76 -123.2L76 -123.2" stroke="#82988b" stroke-width="1.5" fill="none" />
+<path d="M-76 -132.53L76 -132.53" stroke="#82988b" stroke-width="1.5" fill="none" />
+<path d="M-76 -141.87L76 -141.87" stroke="#82988b" stroke-width="1.5" fill="none" />
+<path d="M-76 -151.2L76 -151.2" stroke="#82988b" stroke-width="1.5" fill="none" />
+<path d="M-76 -160.53L76 -160.53" stroke="#82988b" stroke-width="1.5" fill="none" />
+<path d="M-76 -169.87L76 -169.87" stroke="#82988b" stroke-width="1.5" fill="none" />
+<path d="M-76 -179.2L76 -179.2" stroke="#82988b" stroke-width="1.5" fill="none" />
+<path d="M0 -67.2 V-179.2" stroke="#173E3D" stroke-width="5" fill="none" />
+<path d="M-77 -67.2 H0" stroke="#173E3D" stroke-width="4" fill="none" />
+<path d="M0 0 V-30 Q0 -39 9 -39 H29 Q38 -39 38 -48 V-190 Q38 -207 21 -207 H-21 Q-38 -207 -38 -190 V-100" stroke="#AC4C29" stroke-width="4.2" fill="none" stroke-linecap="round" stroke-dasharray="9 9"/>
+<path d="M-47 -108 L-38 -96 -29 -108 M29 -136 L38 -148 47 -136" stroke="#AC4C29" stroke-width="4.4" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<g transform="translate(472 1087.6) rotate(180)">
+<path d="M-28 0 V-56" stroke="#AC4C29" stroke-width="5" fill="none" />
+<path d="M-28 -56 A56 56 0 0 1 28 0" stroke="#AC4C29" stroke-width="2" fill="none" />
+<circle cx="-28" cy="0" r="4.2" fill="#AC4C29" stroke="none" stroke-width="0"/>
+</g>
+<path d="M402 1217.8L315 1217.8" stroke="#4C6964" stroke-width="1.4" fill="none" />
+<circle cx="402" cy="1217.8" r="3" fill="#4C6964" stroke="none" stroke-width="0"/>
+<text x="297" y="1209.8" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" text-anchor="end" letter-spacing="1.4" fill="#4C6964">ESCALERA B</text>
+<text x="297" y="1238.8" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" text-anchor="end" letter-spacing="0" fill="#AC4C29">Sube al piso 3</text>
+<rect x="136" y="908.4" width="224" height="179.2" fill="#d0ded2"/>
+<rect x="360" y="908.4" width="224" height="179.2" fill="#fffaf0"/>
+<rect x="584" y="908.4" width="224" height="179.2" fill="#e4e8d9"/>
+<rect x="808" y="908.4" width="224" height="179.2" fill="#e4e8d9"/>
+<path d="M892 908.4 L136 908.4 L136 1087.6 L444 1087.6" stroke="#173E3D" stroke-width="5" fill="none" stroke-linecap="square"/>
+<path d="M948 908.4 L1032 908.4 L1032 1087.6 L500 1087.6" stroke="#173E3D" stroke-width="5" fill="none" stroke-linecap="square"/>
+<path d="M360 1087.6 L360 1031.6" stroke="#173E3D" stroke-width="5" fill="none" stroke-linecap="square"/>
+<path d="M360 964.4 L360 908.4" stroke="#173E3D" stroke-width="5" fill="none" stroke-linecap="square"/>
+<path d="M584 1087.6 L584 1031.6" stroke="#173E3D" stroke-width="5" fill="none" stroke-linecap="square"/>
+<path d="M584 964.4 L584 908.4" stroke="#173E3D" stroke-width="5" fill="none" stroke-linecap="square"/>
+<path d="M808 1087.6 L808 1031.6" stroke="#173E3D" stroke-width="5" fill="none" stroke-linecap="square"/>
+<path d="M808 964.4 L808 908.4" stroke="#173E3D" stroke-width="5" fill="none" stroke-linecap="square"/>
+<path d="M920 908.4 L920 987.36 L259.76 987.36 L248 994.64 L248 1010.88 L259.76 1019.84 L472 1019.84 L472 1087.6" stroke="#AC4C29" stroke-width="4.2" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="9 9"/>
+<g transform="translate(836 987.36) rotate(180) scale(1)">
+<path d="M-9 -9 L3 0 -9 9" stroke="#AC4C29" stroke-width="4.7" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<g transform="translate(704.4 987.36) rotate(180) scale(1)">
+<path d="M-9 -9 L3 0 -9 9" stroke="#AC4C29" stroke-width="4.7" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<g transform="translate(556 987.36) rotate(180) scale(1)">
+<path d="M-9 -9 L3 0 -9 9" stroke="#AC4C29" stroke-width="4.7" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<g transform="translate(430.0 987.36) rotate(180) scale(1)">
+<path d="M-9 -9 L3 0 -9 9" stroke="#AC4C29" stroke-width="4.7" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<g transform="translate(301.2 987.36) rotate(180) scale(1)">
+<path d="M-9 -9 L3 0 -9 9" stroke="#AC4C29" stroke-width="4.7" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<g transform="translate(392.2 1019.84) rotate(0) scale(0.84)">
+<path d="M-9 -9 L3 0 -9 9" stroke="#AC4C29" stroke-width="4.7" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<g transform="translate(472 1060.16) rotate(90) scale(1)">
+<path d="M-9 -9 L3 0 -9 9" stroke="#AC4C29" stroke-width="4.7" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<circle cx="248" cy="997.72" r="9" fill="#AC4C29" stroke="#fffaf0" stroke-width="2"/>
+<text x="248" y="1057.64" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" text-anchor="middle" letter-spacing="0" fill="#173E3D">Depósito</text>
+<circle cx="236" cy="942.92" r="9" fill="none" stroke="#AC4C29" stroke-width="3.2"/>
+<path d="M245 942.92 h25 v7 m-7 -7 v5" stroke="#AC4C29" stroke-width="3.5" fill="none" />
+<text x="472" y="950.96" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" text-anchor="middle" letter-spacing="0" fill="#173E3D">Guardia</text>
+<text x="696" y="1028.8" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" text-anchor="middle" letter-spacing="0" fill="#173E3D">Circuito</text>
+<text x="920" y="1028.8" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" text-anchor="middle" letter-spacing="0" fill="#173E3D">Generador</text>
+<text x="696" y="1059.6" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" text-anchor="middle" letter-spacing="1.1" fill="#AC4C29">PANEL 02</text>
+<text x="920" y="1059.6" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" text-anchor="middle" letter-spacing="1.1" fill="#AC4C29">PANEL 01</text>
+<text x="622" y="1157" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" text-anchor="start" letter-spacing="1.5" fill="#4C6964">REFERENCIAS</text>
+<path d="M622 1200 H693" stroke="#AC4C29" stroke-width="4.2" fill="none" stroke-dasharray="9 9" stroke-linecap="round"/>
+<path d="M662 1192 L674 1200 662 1208" stroke="#AC4C29" stroke-width="4.1" fill="none" stroke-linecap="round"/>
+<text x="724" y="1207" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" text-anchor="start" letter-spacing="0" fill="#173E3D">Dirección del recorrido</text>
+<path d="M622 1260 H640 M676 1260 H696" stroke="#173E3D" stroke-width="4.5" fill="none" />
+<path d="M640 1260 V1224" stroke="#AC4C29" stroke-width="4" fill="none" />
+<path d="M640 1224 A36 36 0 0 1 676 1260" stroke="#AC4C29" stroke-width="2" fill="none" />
+<text x="724" y="1256" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" text-anchor="start" letter-spacing="0" fill="#173E3D">Puerta con seguro</text>
+<circle cx="647" cy="1293" r="9" fill="none" stroke="#AC4C29" stroke-width="3.2"/>
+<path d="M656 1293 h25 v7 m-7 -7 v5" stroke="#AC4C29" stroke-width="3.5" fill="none" />
+<text x="724" y="1301" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" text-anchor="start" letter-spacing="0" fill="#173E3D">Llave de Pediatría</text>
+</g>
+<path d="M82 1365L1118 1365" stroke="#93a699" stroke-width="1.8" fill="none" />
+<rect x="79" y="1362" width="6" height="6" fill="#4C6964"/>
+<rect x="1115" y="1362" width="6" height="6" fill="#4C6964"/>
+<g id="pediatria">
+<text x="134" y="1512" font-family="Georgia, Times New Roman, serif" font-size="92" font-weight="400" text-anchor="start" letter-spacing="0" fill="#AC4C29">03</text>
+<path d="M260 1443L260 1518" stroke="#96a69a" stroke-width="1.5" fill="none" />
+<text x="285" y="1461" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" text-anchor="start" letter-spacing="0" fill="#4C6964">P I S O</text>
+<text x="284" y="1509" font-family="Arial, Helvetica, sans-serif" font-size="43" font-weight="700" text-anchor="start" letter-spacing="0" fill="#173E3D">Pediatría</text>
+<text x="137" y="1558" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="400" text-anchor="start" letter-spacing="0" fill="#4C6964">Cruza el vestíbulo y sigue</text>
+<text x="137" y="1589" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="400" text-anchor="start" letter-spacing="0" fill="#4C6964">el pasillo norte hasta el archivo.</text>
+<g transform="translate(472 2029.6) rotate(180)">
+<rect x="-78.4" y="-239.4" width="156.8" height="239.4" fill="#e4e8d9"/>
+<path d="M-78.4 0 V-239.4 H78.4 V0" stroke="#173E3D" stroke-width="5" fill="none" />
+<path d="M-76 -67.2L76 -67.2" stroke="#82988b" stroke-width="1.5" fill="none" />
+<path d="M-76 -76.53L76 -76.53" stroke="#82988b" stroke-width="1.5" fill="none" />
+<path d="M-76 -85.87L76 -85.87" stroke="#82988b" stroke-width="1.5" fill="none" />
+<path d="M-76 -95.2L76 -95.2" stroke="#82988b" stroke-width="1.5" fill="none" />
+<path d="M-76 -104.53L76 -104.53" stroke="#82988b" stroke-width="1.5" fill="none" />
+<path d="M-76 -113.87L76 -113.87" stroke="#82988b" stroke-width="1.5" fill="none" />
+<path d="M-76 -123.2L76 -123.2" stroke="#82988b" stroke-width="1.5" fill="none" />
+<path d="M-76 -132.53L76 -132.53" stroke="#82988b" stroke-width="1.5" fill="none" />
+<path d="M-76 -141.87L76 -141.87" stroke="#82988b" stroke-width="1.5" fill="none" />
+<path d="M-76 -151.2L76 -151.2" stroke="#82988b" stroke-width="1.5" fill="none" />
+<path d="M-76 -160.53L76 -160.53" stroke="#82988b" stroke-width="1.5" fill="none" />
+<path d="M-76 -169.87L76 -169.87" stroke="#82988b" stroke-width="1.5" fill="none" />
+<path d="M-76 -179.2L76 -179.2" stroke="#82988b" stroke-width="1.5" fill="none" />
+<path d="M0 -67.2 V-179.2" stroke="#173E3D" stroke-width="5" fill="none" />
+<path d="M0 -67.2 H77" stroke="#173E3D" stroke-width="4" fill="none" />
+<path d="M38 -143 V-190 Q38 -207 21 -207 H-21 Q-38 -207 -38 -190 V-48 Q-38 -39 -29 -39 H-9 Q0 -39 0 -30 V0" stroke="#AC4C29" stroke-width="4.2" fill="none" stroke-linecap="round" stroke-dasharray="9 9"/>
+<path d="M-47 -131 L-38 -119 -29 -131" stroke="#AC4C29" stroke-width="4.4" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<path d="M402 2159.8L315 2159.8" stroke="#4C6964" stroke-width="1.4" fill="none" />
+<circle cx="402" cy="2159.8" r="3" fill="#4C6964" stroke="none" stroke-width="0"/>
+<text x="297" y="2151.8" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" text-anchor="end" letter-spacing="1.4" fill="#4C6964">ESCALERA B</text>
+<text x="297" y="2180.8" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" text-anchor="end" letter-spacing="0" fill="#AC4C29">Desde el piso 2</text>
+<rect x="136" y="1850.4" width="224" height="179.2" fill="#e4e8d9"/>
+<rect x="360" y="1648.8" width="224" height="380.8" fill="#fffaf0"/>
+<rect x="584" y="1850.4" width="224" height="179.2" fill="#e4e8d9"/>
+<rect x="584" y="1648.8" width="336" height="89.6" fill="#fffaf0"/>
+<rect x="920" y="1402.4" width="140" height="336.0" fill="#fffaf0"/>
+<rect x="640" y="1402.4" width="280" height="201.6" fill="#d0ded2"/>
+<path d="M444 2029.6 L136 2029.6 L136 1850.4 L438.4 1850.4" stroke="#173E3D" stroke-width="5" fill="none" stroke-linecap="square"/>
+<path d="M500 2029.6 L808 2029.6 L808 1850.4 L505.6 1850.4" stroke="#173E3D" stroke-width="5" fill="none" stroke-linecap="square"/>
+<path d="M360 2029.6 L360 1973.6" stroke="#173E3D" stroke-width="5" fill="none" stroke-linecap="square"/>
+<path d="M360 1906.4 L360 1850.4" stroke="#173E3D" stroke-width="5" fill="none" stroke-linecap="square"/>
+<path d="M584 2029.6 L584 1973.6" stroke="#173E3D" stroke-width="5" fill="none" stroke-linecap="square"/>
+<path d="M584 1906.4 L584 1850.4" stroke="#173E3D" stroke-width="5" fill="none" stroke-linecap="square"/>
+<path d="M360 1850.4 L360 1648.8 L920 1648.8 L920 1486.4" stroke="#173E3D" stroke-width="5" fill="none" stroke-linecap="square"/>
+<path d="M584 1850.4 L584 1738.4 L1060 1738.4 L1060 1402.4 L640 1402.4 L640 1604 L920 1604" stroke="#173E3D" stroke-width="5" fill="none" stroke-linecap="square"/>
+<path d="M920 1402.4 L920 1430.4" stroke="#173E3D" stroke-width="5" fill="none" stroke-linecap="square"/>
+<path d="M472 2029.6 L472 1704.24 L990.0 1704.24 L990.0 1458.4 L758.44 1458.4" stroke="#AC4C29" stroke-width="4.2" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="9 9"/>
+<g transform="translate(472 1989.0) rotate(-90) scale(1)">
+<path d="M-9 -9 L3 0 -9 9" stroke="#AC4C29" stroke-width="4.7" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<g transform="translate(472 1884) rotate(-90) scale(1)">
+<path d="M-9 -9 L3 0 -9 9" stroke="#AC4C29" stroke-width="4.7" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<g transform="translate(472 1765.28) rotate(-90) scale(1)">
+<path d="M-9 -9 L3 0 -9 9" stroke="#AC4C29" stroke-width="4.7" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<g transform="translate(556 1704.24) rotate(0) scale(1)">
+<path d="M-9 -9 L3 0 -9 9" stroke="#AC4C29" stroke-width="4.7" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<g transform="translate(724 1704.24) rotate(0) scale(1)">
+<path d="M-9 -9 L3 0 -9 9" stroke="#AC4C29" stroke-width="4.7" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<g transform="translate(872.4 1704.24) rotate(0) scale(1)">
+<path d="M-9 -9 L3 0 -9 9" stroke="#AC4C29" stroke-width="4.7" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<g transform="translate(990.0 1632) rotate(-90) scale(1)">
+<path d="M-9 -9 L3 0 -9 9" stroke="#AC4C29" stroke-width="4.7" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<g transform="translate(990.0 1520) rotate(-90) scale(1)">
+<path d="M-9 -9 L3 0 -9 9" stroke="#AC4C29" stroke-width="4.7" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<g transform="translate(879.4 1458.4) rotate(180) scale(1)">
+<path d="M-9 -9 L3 0 -9 9" stroke="#AC4C29" stroke-width="4.7" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<text x="248" y="1921.8" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" text-anchor="middle" letter-spacing="0" fill="#173E3D">Sala A</text>
+<text x="696" y="1921.8" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" text-anchor="middle" letter-spacing="0" fill="#173E3D">Sala B</text>
+<text x="248" y="1959.04" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" text-anchor="middle" letter-spacing="1.1" fill="#4C6964">301</text>
+<text x="696" y="1959.04" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" text-anchor="middle" letter-spacing="1.1" fill="#4C6964">302</text>
+<text x="416" y="1940" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" text-anchor="middle" letter-spacing="0" fill="#173E3D">Vestíbulo</text>
+<text x="752" y="1679.88" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" text-anchor="middle" letter-spacing="0" fill="#173E3D">Pasillo norte</text>
+<text x="780" y="1534.0" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" text-anchor="middle" letter-spacing="0" fill="#173E3D">Archivo clínico</text>
+<text x="780" y="1569.28" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" text-anchor="middle" letter-spacing="0" fill="#4C6964">Expediente</text>
+<circle cx="758.44" cy="1458.4" r="14" fill="#AC4C29" stroke="#fffaf0" stroke-width="3"/>
+<circle cx="758.44" cy="1458.4" r="4" fill="#fffaf0" stroke="none" stroke-width="0"/>
+<text x="703.0" y="1464" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" text-anchor="middle" letter-spacing="1.1" fill="#AC4C29">FINAL</text>
+<text x="622" y="2106" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" text-anchor="start" letter-spacing="1.5" fill="#4C6964">CONTROLES</text>
+<text x="622" y="2150" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" text-anchor="start" letter-spacing="0" fill="#173E3D">E</text>
+<text x="794" y="2150" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" text-anchor="start" letter-spacing="0" fill="#4C6964">Interactuar</text>
+<text x="622" y="2193" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" text-anchor="start" letter-spacing="0" fill="#173E3D">Clic derecho</text>
+<text x="794" y="2193" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" text-anchor="start" letter-spacing="0" fill="#4C6964">Levantar la cámara</text>
+<text x="622" y="2236" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" text-anchor="start" letter-spacing="0" fill="#173E3D">F</text>
+<text x="794" y="2236" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" text-anchor="start" letter-spacing="0" fill="#4C6964">Activar la visión nocturna</text>
+</g>
+<path d="M82 2295L1118 2295" stroke="#4C6964" stroke-width="1.6" fill="none" />
+<text x="82" y="2325" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" text-anchor="start" letter-spacing="1.3" fill="#4C6964">CHUQUICAMATA   /   HOSPITAL ROY H. GLOVER</text>
+<rect x="902" y="2312" width="28" height="10" fill="#173E3D"/>
+<rect x="930" y="2312" width="28" height="10" fill="#9aab9d"/>
+<rect x="958" y="2312" width="28" height="10" fill="#173E3D"/>
+<rect x="986" y="2312" width="28" height="10" fill="#9aab9d"/>
+<text x="1026" y="2324" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700" text-anchor="start" letter-spacing="0" fill="#173E3D">4 m</text>
+</svg>

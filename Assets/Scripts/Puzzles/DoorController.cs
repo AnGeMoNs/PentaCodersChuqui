@@ -1,55 +1,41 @@
+using System.Collections;
 using UnityEngine;
 
-public class DoorController : Interactable
+// Puerta giratoria del hospital, puede quedar trabada hasta cumplir un acertijo
+public sealed class DoorController : Interactable
 {
-    #region CLASS_VARIABLES
-
     [SerializeField] private Transform doorHinge;
-    [SerializeField] private Animator doorAnimator;
     [SerializeField] private float openAngle = 95f;
-    [SerializeField] private float openSpeed = 3f;
-    [SerializeField] private bool isLocked = false;
-    [SerializeField] private string lockedMessage = "Puerta bloqueada. Ingresa el codigo en el teclado numerico.";
-
-    [Header("Sonidos")]
+    [SerializeField, Min(0.1f)] private float openSpeed = 3f;
+    [SerializeField] private bool isLocked;
+    [SerializeField] private string lockedMessage;
     [SerializeField] private AudioClip openClip;
     [SerializeField] private AudioClip lockedClip;
 
-    private bool _isOpen;
-    private Quaternion _closedRotation;
-    private Quaternion _openRotation;
-
-    #endregion
-
-    #region UNITY_METHODS
+    private Quaternion closedRotation;
+    public bool IsLocked => isLocked;
+    public bool IsOpen { get; private set; }
 
     private void Awake()
     {
         if (doorHinge == null) doorHinge = transform;
-        _closedRotation = doorHinge.localRotation;
-        _openRotation = _closedRotation * Quaternion.Euler(0f, openAngle, 0f);
+        closedRotation = doorHinge.localRotation;
     }
 
-    private void Update()
+    public void SetOpenAngle(float angle) => openAngle = angle;
+
+    public void Lock(string hint)
     {
-        if (doorAnimator != null || doorHinge == null) return;
-
-        // Rota la bisagra de a poco hacia la rotacion abierta o cerrada
-        Quaternion target = _isOpen ? _openRotation : _closedRotation;
-        if (Quaternion.Angle(doorHinge.localRotation, target) > 0.1f)
-        {
-            doorHinge.localRotation = Quaternion.Slerp(doorHinge.localRotation, target, openSpeed * Time.deltaTime);
-        }
+        isLocked = true;
+        lockedMessage = hint;
     }
 
-    #endregion
-
-    #region CLASS_METHODS
+    public void Unlock() => isLocked = false;
 
     public override string GetInteractionText()
     {
-        if (isLocked) return "Puerta cerrada (Teclado numerico)";
-        return _isOpen ? "Cerrar puerta" : "Abrir puerta";
+        if (isLocked) return "Puerta bloqueada";
+        return IsOpen ? "Cerrar puerta" : "Abrir puerta";
     }
 
     public override void Interact(PlayerInteraction player)
@@ -57,33 +43,37 @@ public class DoorController : Interactable
         if (isLocked)
         {
             AudioManager.Instance.PlaySFX(lockedClip);
-            UIManager.Instance.ShowMessage(lockedMessage, 2.5f);
+            UIManager.Instance.ShowMessage(lockedMessage);
             return;
         }
 
         ToggleDoor();
     }
 
-    // La llama KeypadPuzzle cuando el jugador ingresa 1985
     public void UnlockAndOpen()
     {
-        isLocked = false;
-        if (!_isOpen) ToggleDoor();
+        Unlock();
+        if (!IsOpen) ToggleDoor();
     }
 
-    public void ToggleDoor()
+    private void ToggleDoor()
     {
-        _isOpen = !_isOpen;
-        if (doorAnimator != null) doorAnimator.SetBool("IsOpen", _isOpen);
+        IsOpen = !IsOpen;
         AudioManager.Instance.PlaySFX(openClip);
+        StopAllCoroutines();
+        StartCoroutine(RotateDoor(IsOpen ? openAngle : 0f));
     }
 
-    #endregion
-
-    #region GET_SET
-
-    public bool IsLocked => isLocked;
-    public bool IsOpen => _isOpen;
-
-    #endregion
+    // Mueve la bisagra solo mientras abre o cierra para no gastar CPU en Update
+    private IEnumerator RotateDoor(float angle)
+    {
+        Quaternion target = closedRotation * Quaternion.Euler(0f, angle, 0f);
+        while (doorHinge.localRotation != target)
+        {
+            float step = 90f * openSpeed * Time.deltaTime;
+            doorHinge.localRotation = Quaternion.RotateTowards(doorHinge.localRotation, target, step);
+            yield return null;
+        }
+        doorHinge.localRotation = target;
+    }
 }

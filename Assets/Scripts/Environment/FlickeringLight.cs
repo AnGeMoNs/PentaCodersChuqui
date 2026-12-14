@@ -1,15 +1,14 @@
 using UnityEngine;
 
+// Parpadeo irregular de fluorescentes con chispas sacadas del pool
 [RequireComponent(typeof(Light))]
 public class FlickeringLight : MonoBehaviour
 {
-    #region CLASS_VARIABLES
-
-    [SerializeField] private float minIntensity = 0.08f;
-    [SerializeField] private float maxIntensity = 1.6f;
+    public float minIntensity = 0.08f;
+    public float maxIntensity = 1.6f;
     [SerializeField] private float flickerSpeed = 8f;
     [SerializeField] private Renderer lampBulbRenderer;
-    [SerializeField] private SimpleObjectPool sparkPool;
+    public SimpleObjectPool sparkPool;
     [SerializeField] private float sparkInterval = 6f;
 
     private Light _light;
@@ -17,10 +16,6 @@ public class FlickeringLight : MonoBehaviour
     private float _intenseTimer;
     private float _sparkTimer;
     private bool _forcedOff;
-
-    #endregion
-
-    #region UNITY_METHODS
 
     private void Awake()
     {
@@ -35,10 +30,11 @@ public class FlickeringLight : MonoBehaviour
         {
             if (_light.intensity > 0f) _light.intensity = 0f;
             if (lampBulbRenderer != null && lampBulbRenderer.enabled) lampBulbRenderer.enabled = false;
+            enabled = false;
             return;
         }
 
-        // Usa ruido de Perlin para que el parpadeo sea irregular
+        // Ruido de Perlin para que no se vea repetitivo
         float speed = _intenseTimer > 0f ? flickerSpeed * 3.5f : flickerSpeed;
         if (_intenseTimer > 0f) _intenseTimer -= Time.deltaTime;
 
@@ -47,7 +43,7 @@ public class FlickeringLight : MonoBehaviour
 
         if (lampBulbRenderer != null)
         {
-            bool bulbOn = _light.intensity > (minIntensity + 0.15f);
+            bool bulbOn = noise > .26f;
             if (lampBulbRenderer.enabled != bulbOn) lampBulbRenderer.enabled = bulbOn;
         }
 
@@ -62,11 +58,6 @@ public class FlickeringLight : MonoBehaviour
         }
     }
 
-    #endregion
-
-    #region CLASS_METHODS
-
-    // Pide una chispa al SimpleObjectPool en vez de instanciar una nueva
     public void SpawnSparkFromPool()
     {
         if (sparkPool == null) return;
@@ -84,13 +75,22 @@ public class FlickeringLight : MonoBehaviour
     public void TriggerIntenseFlicker(float duration)
     {
         _intenseTimer = duration;
+        enabled = true;
         SpawnSparkFromPool();
     }
 
     public void SetForcedOff(bool off)
     {
         _forcedOff = off;
+        if (off)
+        {
+            if (_light != null) _light.intensity = 0f;
+            if (lampBulbRenderer != null) lampBulbRenderer.enabled = false;
+            enabled = false;
+        }
+        else
+        {
+            enabled = true;
+        }
     }
-
-    #endregion
 }

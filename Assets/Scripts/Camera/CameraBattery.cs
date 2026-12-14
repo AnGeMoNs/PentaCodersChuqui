@@ -1,78 +1,50 @@
 using UnityEngine;
 
-public class CameraBattery : MonoBehaviour
+// Maneja la carga de la camara con una reserva chica para no quedar bloqueado sin pilas
+public sealed class CameraBattery : MonoBehaviour
 {
-    #region CLASS_VARIABLES
-
-    [SerializeField] private float maxCharge = 100f;
-    [SerializeField] private float startCharge = 100f;
-    [SerializeField] private float drainPerSecond = 5.5f;
+    [SerializeField] private float drainPerSecond = 2f;
     [SerializeField] private float lowBatteryThreshold = 25f;
+    private const float Reserve = 10f;
 
-    private float _currentCharge;
-    private bool _isDraining;
-    private int _lastDisplayedPercent = -1;
+    public float ChargePercent { get; private set; } = 100f;
+    public bool HasCharge => ChargePercent > 0f;
 
-    #endregion
-
-    #region UNITY_METHODS
-
-    private void Awake()
-    {
-        _currentCharge = Mathf.Clamp(startCharge, 0f, maxCharge);
-    }
+    private UIManager ui;
+    private bool draining;
+    private int lastPercent = -1;
 
     private void Start()
     {
-        RefreshUI(true);
+        ui = UIManager.Instance;
+        RefreshUI();
     }
 
     private void Update()
     {
-        // Solo consume energia cuando la vision nocturna esta prendida
-        if (!_isDraining || _currentCharge <= 0f) return;
+        // Si esta apagada y baja del 10%, recupera despacio hasta esa reserva minima
+        if (draining) ChargePercent = Mathf.Max(0, ChargePercent - drainPerSecond * Time.deltaTime);
+        else if (ChargePercent < Reserve) ChargePercent = Mathf.Min(Reserve, ChargePercent + Time.deltaTime);
+        else return;
 
-        _currentCharge -= drainPerSecond * Time.deltaTime;
-        if (_currentCharge < 0f) _currentCharge = 0f;
-
-        RefreshUI(false);
+        RefreshUI();
     }
 
-    #endregion
+    public void SetDraining(bool active) => draining = active;
 
-    #region CLASS_METHODS
-
-    public void SetDraining(bool draining)
-    {
-        _isDraining = draining;
-    }
-
-    // Recarga la bateria al recoger una pila, devuelve false si ya estaba al 100%
     public bool Recharge(float amount)
     {
-        if (_currentCharge >= maxCharge) return false;
-
-        _currentCharge = Mathf.Min(_currentCharge + amount, maxCharge);
-        RefreshUI(true);
+        if (ChargePercent >= 100f) return false;
+        ChargePercent = Mathf.Min(100f, ChargePercent + amount);
+        RefreshUI();
         return true;
     }
 
-    // Actualiza el HUD solo cuando cambia el porcentaje entero
-    private void RefreshUI(bool force)
+    private void RefreshUI()
     {
-        int rounded = Mathf.RoundToInt(ChargePercent);
-        if (!force && rounded == _lastDisplayedPercent) return;
-
-        _lastDisplayedPercent = rounded;
-        UIManager.Instance.UpdateBattery(ChargePercent, ChargePercent <= lowBatteryThreshold);
+        int percent = Mathf.CeilToInt(ChargePercent);
+        if (percent == lastPercent) return;
+        lastPercent = percent;
+        if (ui != null) ui.UpdateBattery(percent, percent <= lowBatteryThreshold);
     }
-
-    #endregion
-
-    #region GET_SET
-
-    public bool HasCharge => _currentCharge > 0f;
-    public float ChargePercent => (_currentCharge / maxCharge) * 100f;
-
-    #endregion
 }

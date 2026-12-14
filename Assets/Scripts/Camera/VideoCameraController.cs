@@ -1,14 +1,13 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 
+// Maneja el visor de la videocamara, el zoom leve y el paso a vision nocturna
 public class VideoCameraController : MonoBehaviour
 {
-    #region CLASS_VARIABLES
-
     [Header("Referencias")]
-    [SerializeField] private NightVisionController nightVision;
-    [SerializeField] private Transform cameraModel;
-    [SerializeField] private Camera playerCamera;
+    public NightVisionController nightVision;
+    public Transform cameraModel;
+    public Camera playerCamera;
 
     [Header("Posiciones")]
     [SerializeField] private Vector3 loweredPosition = new Vector3(0.28f, -0.32f, 0.42f);
@@ -20,37 +19,33 @@ public class VideoCameraController : MonoBehaviour
     [SerializeField] private float raisedFieldOfView = 55f;
 
     [Header("Sonidos")]
-    [SerializeField] private AudioSource audioSource;
-    [SerializeField] private AudioClip raiseClip;
-    [SerializeField] private AudioClip lowerClip;
+    public AudioSource audioSource;
+    public AudioClip raiseClip;
+    public AudioClip lowerClip;
 
+    private UIManager _ui;
     private bool _isRaised;
     private float _recordingTime;
 
-    #endregion
-
-    #region UNITY_METHODS
-
     private void Start()
     {
+        _ui = UIManager.Instance;
         if (cameraModel != null) cameraModel.localPosition = loweredPosition;
-        UIManager.Instance.ShowCameraHUD(false);
+        _ui.ShowCameraHUD(false);
     }
 
     private void Update()
     {
-        // Clic derecho levanta o baja la camara
         if (Mouse.current != null && Mouse.current.rightButton.wasPressedThisFrame)
         {
             if (_isRaised) LowerCamera();
             else RaiseCamera();
         }
 
-        // F prende o apaga la vision nocturna solo si la camara esta arriba
         if (Keyboard.current != null && Keyboard.current.fKey.wasPressedThisFrame)
         {
             if (_isRaised) nightVision.Toggle();
-            else UIManager.Instance.ShowMessage("Levanta la camara (Clic derecho) para activar la vision nocturna.", 2.5f);
+            else _ui.ShowMessage("Levanta la cámara (Clic derecho) para activar la visión nocturna.", 2.5f);
         }
 
         UpdateCameraTransition();
@@ -58,19 +53,15 @@ public class VideoCameraController : MonoBehaviour
         if (_isRaised)
         {
             _recordingTime += Time.deltaTime;
-            UIManager.Instance.UpdateRecordingTime(_recordingTime);
+            _ui.UpdateRecordingTime(_recordingTime);
         }
     }
-
-    #endregion
-
-    #region CLASS_METHODS
 
     public void RaiseCamera()
     {
         _isRaised = true;
         if (audioSource != null && raiseClip != null) audioSource.PlayOneShot(raiseClip);
-        UIManager.Instance.ShowCameraHUD(true);
+        _ui.ShowCameraHUD(true);
     }
 
     public void LowerCamera()
@@ -78,12 +69,11 @@ public class VideoCameraController : MonoBehaviour
         _isRaised = false;
         if (audioSource != null && lowerClip != null) audioSource.PlayOneShot(lowerClip);
 
-        // Al bajar la camara se apaga la vision nocturna para no gastar pila
+        // Baja tambien la vision nocturna para no seguir gastando pila
         nightVision.TurnOff();
-        UIManager.Instance.ShowCameraHUD(false);
+        _ui.ShowCameraHUD(false);
     }
 
-    // Mueve el modelo 3D suavemente y ajusta el FOV al apuntar con la camara
     private void UpdateCameraTransition()
     {
         if (cameraModel != null)
@@ -93,26 +83,16 @@ public class VideoCameraController : MonoBehaviour
 
             bool hideMesh = _isRaised && (cameraModel.localPosition - raisedPosition).sqrMagnitude < 0.0025f;
             if (cameraModel.gameObject.activeSelf == hideMesh)
-            {
                 cameraModel.gameObject.SetActive(!hideMesh);
-            }
         }
 
         if (playerCamera != null)
         {
             float targetFov = _isRaised ? raisedFieldOfView : normalFieldOfView;
             if (Mathf.Abs(playerCamera.fieldOfView - targetFov) > 0.05f)
-            {
                 playerCamera.fieldOfView = Mathf.Lerp(playerCamera.fieldOfView, targetFov, moveSpeed * Time.deltaTime);
-            }
         }
     }
 
-    #endregion
-
-    #region GET_SET
-
     public bool IsRaised => _isRaised;
-
-    #endregion
 }

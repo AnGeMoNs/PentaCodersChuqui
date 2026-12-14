@@ -1,20 +1,19 @@
 using UnityEngine;
+using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
+// Logica de botones y ajustes del menu principal
 public class MainMenuController : MonoBehaviour
 {
-    #region CLASS_VARIABLES
-
     [SerializeField] private string firstLevelSceneName = "HospitalNivel1";
-    [SerializeField] private GameObject controlsPanel;
-    [SerializeField] private Slider volumeSlider;
-    [SerializeField] private AudioClip menuMusicClip;
-    [SerializeField] private AudioClip buttonClickClip;
+    public GameObject controlsPanel;
+    public Slider volumeSlider;
+    public Slider brightnessSlider;
+    public AudioClip menuMusicClip;
+    public AudioClip buttonClickClip;
 
-    #endregion
-
-    #region UNITY_METHODS
+    private AudioManager audioMgr;
 
     private void Start()
     {
@@ -23,43 +22,48 @@ public class MainMenuController : MonoBehaviour
         Cursor.lockState = CursorLockMode.None;
         Cursor.visible = true;
 
-        if (controlsPanel != null) controlsPanel.SetActive(false);
-        if (menuMusicClip != null) AudioManager.Instance.PlayMusic(menuMusicClip, 0.5f);
+        DisplaySettings.ResetCache();
+        DisplaySettings.ApplySavedBrightness();
 
-        // Sincroniza el slider con el volumen guardado
-        if (volumeSlider != null) volumeSlider.SetValueWithoutNotify(AudioManager.Instance.CurrentVolume);
+        audioMgr = AudioManager.Instance;
+        controlsPanel.SetActive(false);
+        brightnessSlider = BrightnessSliderFactory.Ensure(brightnessSlider, volumeSlider, OnBrightnessChanged);
+        audioMgr.PlayMusic(menuMusicClip, 0.5f);
+
+        if (volumeSlider != null)
+            volumeSlider.SetValueWithoutNotify(audioMgr.CurrentVolume);
+        if (brightnessSlider != null)
+            brightnessSlider.SetValueWithoutNotify(DisplaySettings.CurrentBrightness);
     }
 
-    #endregion
-
-    #region CLASS_METHODS
+    private void Update()
+    {
+        if (controlsPanel.activeSelf && Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame)
+            ToggleControlsPanel();
+    }
 
     public void PlayGame()
     {
-        AudioManager.Instance.PlaySFX(buttonClickClip);
+        audioMgr.PlaySFX(buttonClickClip);
         SceneManager.LoadScene(firstLevelSceneName);
     }
 
     public void ToggleControlsPanel()
     {
-        AudioManager.Instance.PlaySFX(buttonClickClip);
-        if (controlsPanel != null) controlsPanel.SetActive(!controlsPanel.activeSelf);
+        audioMgr.PlaySFX(buttonClickClip);
+        controlsPanel.SetActive(!controlsPanel.activeSelf);
     }
 
-    public void OnVolumeChanged(float value)
-    {
-        AudioManager.Instance.SetMasterVolume(value);
-    }
+    public void OnVolumeChanged(float value) => audioMgr.SetMasterVolume(value);
+    public void OnBrightnessChanged(float value) => DisplaySettings.SetBrightness(value);
 
     public void QuitGame()
     {
-        AudioManager.Instance.PlaySFX(buttonClickClip);
+        audioMgr.PlaySFX(buttonClickClip);
 #if UNITY_EDITOR
         UnityEditor.EditorApplication.isPlaying = false;
 #else
         Application.Quit();
 #endif
     }
-
-    #endregion
 }

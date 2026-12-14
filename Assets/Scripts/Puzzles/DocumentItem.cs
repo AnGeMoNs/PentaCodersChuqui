@@ -1,40 +1,37 @@
 using UnityEngine;
 
-public class DocumentItem : Interactable
+// Nota o registro legible; si es el final dispara la secuencia de cierre
+public sealed class DocumentItem : Interactable
 {
-    #region CLASS_VARIABLES
-
     [SerializeField] private string documentTitle = "Nota";
-    [TextArea(4, 10)]
-    [SerializeField] private string documentBody = "";
-    [SerializeField] private bool isFinalExpediente = false;
+    [SerializeField, TextArea(4, 10)] private string documentBody;
+    [SerializeField] private bool isFinalExpediente;
     [SerializeField] private AudioClip readClip;
+    private bool alreadyRead;
 
-    private bool _endingActivated;
+    public void Configure(string prompt, string title, string body, bool isFinal = false)
+    {
+        interactionText = prompt;
+        documentTitle = title;
+        documentBody = body;
+        isFinalExpediente = isFinal;
+    }
 
-    #endregion
-
-    #region CLASS_METHODS
-
-    // Abre el panel de lectura y pausa el movimiento hasta que se cierre
     public override void Interact(PlayerInteraction player)
     {
+        if (!alreadyRead)
+        {
+            alreadyRead = true;
+            GameManager.Instance.RegisterDocumentRead();
+        }
         AudioManager.Instance.PlaySFX(readClip);
-        UIManager.Instance.OpenDocumentPanel(documentTitle, documentBody, OnClosed);
         GameManager.Instance.SetGameplayInputEnabled(false);
+        UIManager.Instance.OpenDocumentPanel(documentTitle, documentBody, OnClosed);
     }
 
     private void OnClosed()
     {
-        GameManager.Instance.SetGameplayInputEnabled(true);
-
-        // Si es el expediente de Sebastian, al cerrarlo parte la secuencia final
-        if (isFinalExpediente && !_endingActivated)
-        {
-            _endingActivated = true;
-            GameManager.Instance.TriggerEndingSequence();
-        }
+        if (isFinalExpediente) GameManager.Instance.TriggerEndingSequence();
+        else GameManager.Instance.SetGameplayInputEnabled(true);
     }
-
-    #endregion
 }

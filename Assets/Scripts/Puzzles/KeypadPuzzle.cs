@@ -1,166 +1,136 @@
 using System.Collections;
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
 
-public class KeypadPuzzle : Interactable
+// Teclado numerico reutilizable para abrir puertas con clave de 4 digitos
+public sealed class KeypadPuzzle : Interactable
 {
-    #region CLASS_VARIABLES
-
     [SerializeField] private string correctCode = "1985";
+    [SerializeField] private string unlockMessage = "Acceso autorizado. Sube al piso 2.";
     [SerializeField] private DoorController targetDoor;
     [SerializeField] private Renderer statusLightRenderer;
     [SerializeField] private Material unlockedLightMaterial;
-
-    [Header("Sonidos")]
     [SerializeField] private AudioClip keyPressClip;
     [SerializeField] private AudioClip successClip;
     [SerializeField] private AudioClip errorClip;
 
-    private string _currentInput = "";
-    private bool _isSolved;
-    private bool _isPanelOpen;
-    private bool _isChecking;
+    private static readonly Key[] Digits =
+    {
+        Key.Digit0, Key.Digit1, Key.Digit2, Key.Digit3, Key.Digit4,
+        Key.Digit5, Key.Digit6, Key.Digit7, Key.Digit8, Key.Digit9
+    };
 
-    #endregion
+    private string input = "";
+    private bool showingError;
+    public bool IsPanelOpen { get; private set; }
+    public bool IsSolved { get; private set; }
 
-    #region UNITY_METHODS
+    public void Configure(DoorController door, string code = "1985",
+        string lockHint = "Introduce el año del incidente en el teclado numérico.",
+        string successText = "Acceso autorizado. Sube al piso 2.")
+    {
+        targetDoor = door;
+        correctCode = code;
+        unlockMessage = successText;
+        door.Lock(lockHint);
+    }
 
     private void Update()
     {
-        if (!_isPanelOpen || _isChecking) return;
+        if (!IsPanelOpen || showingError) return;
+        Keyboard keyboard = Keyboard.current;
+        if (keyboard == null) return;
 
-        Keyboard kb = Keyboard.current;
-        if (kb == null) return;
-
-        // Tambien deja escribir los digitos con el teclado fisico
-        for (int i = 0; i <= 9; i++)
+        for (int i = 0; i < Digits.Length; i++)
         {
-            if (kb[Key.Digit0 + i].wasPressedThisFrame || kb[Key.Numpad0 + i].wasPressedThisFrame)
-            {
+            if (keyboard[Digits[i]].wasPressedThisFrame || keyboard[Key.Numpad0 + i].wasPressedThisFrame)
                 PressNumber(i.ToString());
-            }
         }
 
-        if (kb.backspaceKey.wasPressedThisFrame) ClearInput();
-        else if (kb.enterKey.wasPressedThisFrame || kb.numpadEnterKey.wasPressedThisFrame) SubmitCode();
+        if (keyboard.backspaceKey.wasPressedThisFrame) ClearInput();
+        else if (keyboard.enterKey.wasPressedThisFrame || keyboard.numpadEnterKey.wasPressedThisFrame) SubmitCode();
     }
 
-    #endregion
-
-    #region CLASS_METHODS
-
-    public override string GetInteractionText()
-    {
-        return _isSolved ? "Teclado desbloqueado" : "Usar teclado numerico";
-    }
+    public override string GetInteractionText() => IsSolved ? "Acceso autorizado" : "Usar teclado numérico";
 
     public override void Interact(PlayerInteraction player)
     {
-        if (_isSolved)
-        {
-            UIManager.Instance.ShowMessage("Victoria, espera a que continuemos la historia...", 3.5f);
-            return;
-        }
-
-        OpenKeypad();
+        if (IsSolved) UIManager.Instance.ShowMessage(unlockMessage);
+        else OpenKeypad();
     }
 
     public void OpenKeypad()
     {
-        _isPanelOpen = true;
-        _currentInput = "";
-        _isChecking = false;
+        if (IsSolved || IsPanelOpen) return;
+        IsPanelOpen = true;
+        input = "";
         UIManager.Instance.OpenKeypadPanel(this);
-        UIManager.Instance.UpdateKeypadDisplay("_ _ _ _");
+        UpdateDisplay();
         GameManager.Instance.SetGameplayInputEnabled(false);
     }
 
     public void CloseKeypad()
     {
-        if (!_isPanelOpen) return;
-        _isPanelOpen = false;
+        if (!IsPanelOpen) return;
+        StopAllCoroutines();
+        showingError = false;
+        IsPanelOpen = false;
         UIManager.Instance.CloseKeypadPanel();
         GameManager.Instance.SetGameplayInputEnabled(true);
     }
 
-    // Agrega un digito al visor del teclado (maximo 4)
     public void PressNumber(string digit)
     {
-        if (_isChecking || _currentInput.Length >= 4) return;
-
-        _currentInput += digit;
+        if (!IsPanelOpen || showingError || input.Length >= correctCode.Length) return;
+        input += digit;
         AudioManager.Instance.PlaySFX(keyPressClip);
-
-        string padded = _currentInput.PadRight(4, '_');
-        UIManager.Instance.UpdateKeypadDisplay(padded[0] + " " + padded[1] + " " + padded[2] + " " + padded[3]);
+        UpdateDisplay();
     }
 
     public void ClearInput()
     {
-        if (_isChecking) return;
-
-        _currentInput = "";
+        if (!IsPanelOpen || showingError) return;
+        input = "";
         AudioManager.Instance.PlaySFX(keyPressClip);
-        UIManager.Instance.UpdateKeypadDisplay("_ _ _ _");
+        UpdateDisplay();
+    }
+
+    private void UpdateDisplay()
+    {
+        // Quita el foco del boton para que Enter no repita el ultimo numero tocado con el mouse
+        if (EventSystem.current != null) EventSystem.current.SetSelectedGameObject(null);
+        string digits = input.PadRight(correctCode.Length, '_');
+        UIManager.Instance.UpdateKeypadDisplay(string.Join(" ", digits.ToCharArray()));
     }
 
     public void SubmitCode()
     {
-        if (_isChecking) return;
-
-        if (_currentInput == correctCode)
+        if (!IsPanelOpen || showingError) return;
+        if (input != correctCode)
         {
-            StartCoroutine(HandleCorrectCode());
+            StartCoroutine(ShowError());
+            return;
         }
-        else
-        {
-            StartCoroutine(HandleWrongCode());
-        }
-    }
 
-    // Si acierta el codigo 1985, cambia el LED a verde y abre la puerta
-    private IEnumerator HandleCorrectCode()
-    {
-        _isChecking = true;
-        _isSolved = true;
-
+        IsSolved = true;
         AudioManager.Instance.PlaySFX(successClip);
-        UIManager.Instance.UpdateKeypadDisplay("1 9 8 5");
-
         if (statusLightRenderer != null && unlockedLightMaterial != null)
-        {
             statusLightRenderer.sharedMaterial = unlockedLightMaterial;
-        }
-
-        yield return new WaitForSecondsRealtime(0.75f);
 
         CloseKeypad();
-        if (targetDoor != null)
-        {
-            targetDoor.UnlockAndOpen();
-        }
-        UIManager.Instance.ShowMessage("Victoria, espera a que continuemos la historia...", 4.5f);
+        targetDoor.UnlockAndOpen();
+        UIManager.Instance.ShowMessage(unlockMessage);
     }
 
-    // Si falla, suena error y borra lo escrito
-    private IEnumerator HandleWrongCode()
+    private IEnumerator ShowError()
     {
-        _isChecking = true;
+        showingError = true;
         AudioManager.Instance.PlaySFX(errorClip);
         UIManager.Instance.UpdateKeypadDisplay("ERROR");
-
         yield return new WaitForSecondsRealtime(0.75f);
-
-        _currentInput = "";
-        _isChecking = false;
-        UIManager.Instance.UpdateKeypadDisplay("_ _ _ _");
+        input = "";
+        showingError = false;
+        UpdateDisplay();
     }
-
-    #endregion
-
-    #region GET_SET
-
-    public bool IsPanelOpen => _isPanelOpen;
-
-    #endregion
 }
