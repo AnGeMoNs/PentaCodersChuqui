@@ -2,12 +2,6 @@
 
 Juego de terror en primera persona hecho en Unity, ambientado en el hospital abandonado Roy H. Glover de Chuquicamata. Hay que recorrer los 5 pisos del edificio siguiendo las pistas de lo que pasó con Sebastián en 1985 hasta llegar a la morgue en el último nivel.
 
-## Cómo ejecutarlo en Unity
-
-1. Abrir esta carpeta desde Unity Hub con **Unity 6000.3.25f1**. La primera vez va a tardar un poco mientras importa paquetes y texturas.
-2. Abrir `Assets/Scenes/MainMenu.unity` y darle a **Play**. Desde el menú (y también en pausa con `Esc`) se puede ajustar el volumen y el brillo de pantalla. Si quieres entrar directo al juego sin pasar por el menú, abre `Assets/Scenes/HospitalNivel1.unity`.
-3. En recepción revisa la nota del escritorio con `E`. Con el clic derecho levantas la videocámara y con `F` prendes la visión nocturna. Las pilas que hay repartidas recargan un 40% y, si te quedas sin batería, al apagar el visor unos segundos recuperas un 10% de reserva.
-
 ### Controles
 
 | Tecla | Acción |
