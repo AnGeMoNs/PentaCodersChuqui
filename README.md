@@ -1,51 +1,62 @@
 # Ecos de Chuquicamata
 
-Un recorrido en primera persona por el hospital abandonado Roy H. Glover. Sigue las pistas de Sebastián desde la recepción hasta el archivo clínico del tercer piso.
+Juego de terror en primera persona hecho en Unity, ambientado en el hospital abandonado Roy H. Glover de Chuquicamata. Hay que recorrer los 5 pisos del edificio siguiendo las pistas de lo que pasó con Sebastián en 1985 hasta llegar a la morgue en el último nivel.
 
-## Jugar en Unity
+## Cómo ejecutarlo en Unity
 
-1. Abre esta carpeta en Unity Hub con **Unity 6000.3.25f1**. Si es la primera vez, deja que Unity descargue los paquetes y prepare las texturas.
-2. Abre `Assets/Scenes/MainMenu.unity`, pulsa **Play** y elige **Jugar**. Para entrar directamente en recepción, abre `Assets/Scenes/HospitalNivel1.unity` y pulsa **Play**.
-3. Mira hacia la nota del escritorio y pulsa **E**. Con el clic derecho se levanta la cámara. **F** enciende su visión nocturna. Las pilas recargan hasta un 40 %. Si te quedas sin carga, apaga el visor unos segundos y recuperarás una reserva del 10 %.
+1. Abrir esta carpeta desde Unity Hub con **Unity 6000.3.25f1**. La primera vez va a tardar un poco mientras importa paquetes y texturas.
+2. Abrir `Assets/Scenes/MainMenu.unity` y darle a **Play**. Desde el menú (y también en pausa con `Esc`) se puede ajustar el volumen y el brillo de pantalla. Si quieres entrar directo al juego sin pasar por el menú, abre `Assets/Scenes/HospitalNivel1.unity`.
+3. En recepción revisa la nota del escritorio con `E`. Con el clic derecho levantas la videocámara y con `F` prendes la visión nocturna. Las pilas que hay repartidas recargan un 40% y, si te quedas sin batería, al apagar el visor unos segundos recuperas un 10% de reserva.
 
-| Control | Acción |
+### Controles
+
+| Tecla | Acción |
 | --- | --- |
-| W A S D y ratón | Caminar y mirar |
-| Mayús + W / Ctrl | Correr / agacharse |
-| E | Examinar, recoger, abrir o cerrar una nota |
-| Clic derecho / F | Levantar o bajar la cámara / visión nocturna |
-| Dígitos, Retroceso, Enter | Introducir, borrar y confirmar un código. También se puede usar el ratón |
-| Esc | Cerrar el panel actual o pausar |
+| W A S D + mouse | Moverse y mirar |
+| Shift + W / Ctrl | Correr / agacharse |
+| E | Interactuar, leer notas, abrir puertas, entrar o salir de un casillero |
+| Clic derecho / F | Levantar o bajar la cámara / activar visión nocturna |
+| 0-9, Backspace, Enter | Ingresar, borrar y confirmar códigos en los teclados (también funciona con clic) |
+| Esc | Cerrar el panel abierto o pausar |
 
-## Recorrido
+## Los 5 pisos
 
-- **01 · Admisión.** Pasa por el corredor y examina la pared de Enfermería. Usa el año del incidente para entrar a la escalera del extremo derecho.
-- **02 · Mantenimiento.** La secuencia del generador da corriente a la sala de circuitos. Cuando se enciendan los tres pilotos, recoge la llave del depósito y vuelve hasta la puerta de Pediatría.
-- **03 · Pediatría.** Explora las salas laterales y sigue las indicaciones del pasillo norte. El capítulo termina al cerrar el expediente en el archivo.
+- **01 · Admisión:** se parte en recepción. En enfermería está la pista del año marcada en la pared (solo se distingue con la visión nocturna) para desbloquear la escalera A. En este piso Sebastián no aparece.
+- **02 · Mantenimiento:** primero hay que activar el panel del generador y luego el de circuitos para darle corriente a la caja roja del depósito. Con la llave de ahí se abre la escalera B en el puesto de guardia.
+- **03 · Pediatría:** se recorren las salas 301 y 302 y el pasillo norte hasta el archivo clínico. En el expediente de Sebastián está la hora del incendio que abre el acceso a la escalera C.
+- **04 · Aislamiento:** hay que cruzar el ala quemada hasta el cuarto 404 y revisar la pared con visión nocturna para sacar el código de la escalera D.
+- **05 · Morgue:** cruzar el pasillo frigorífico hasta la cámara mortuoria y examinar los restos de Sebastián sobre la mesa de autopsias para terminar la partida.
 
-![Distribución de los tres pisos](Planos.svg)
+![Distribución de los cinco pisos](Planos.svg)
 
-## Editar
+## Sebastián y escondites
 
-La escena del hospital contiene las tres plantas y dos escaleras independientes. Las raíces de cada piso están a 0, 4 y 8 metros. En la vista de escena puedes ocultarlas individualmente desde la jerarquía. Durante la partida, `WardVisibility` muestra las plantas próximas al jugador y conserva los estados de puertas, objetos recogidos y acertijos al volver.
+Sebastián no molesta en el primer piso para dejar aprender los controles tranquilo, pero desde el piso 2 empieza a rondar y cada planta se vuelve más agresivo: sube su velocidad, detecta desde más lejos (sobre todo si corres o llevas la visión nocturna encendida) y pega más fuerte por golpe (25 de daño en el piso 2, 35 en el 3, 50 en el 4 y 70 en la morgue). Si tu vida llega a 0 pierdes la partida.
 
-| Para cambiar | Archivo o carpeta |
+En los cinco pisos hay casilleros metálicos donde te puedes esconder presionando `E`. Adentro puedes mirar por las rendijas y prender la visión nocturna para ver si ya pasó de largo, pero si te vio meterte al casillero te va a sacar a la fuerza.
+
+## Dónde está cada cosa
+
+La escena `HospitalNivel1` tiene las cinco plantas (a alturas 0, 4, 8, 12 y 16 metros) y las cuatro escaleras. En el editor puedes prender o apagar cada piso desde la jerarquía. En partida, `WardVisibility` se encarga de mostrar solo las plantas cercanas al jugador manteniendo el estado de puertas, notas, pilas y acertijos.
+
+| Qué modificar | Archivo o carpeta |
 | --- | --- |
-| Muros, vanos y salas | `Assets/Editor/HospitalShell.cs` |
-| Descansos, barandas y rampas de colisión | `Assets/Editor/HospitalStairs.cs` |
-| Muebles, pistas, textos y sonidos locales | `Assets/Editor/HospitalWards.cs` |
-| Focos, polvo, ventanas y perfiles de imagen | `Assets/Editor/HospitalLighting.cs` |
-| Ubicación de puertas, paneles y llave | `Assets/Editor/HospitalLocks.cs` |
-| Comportamiento de los acertijos | `Assets/Scripts/Puzzles/` |
-| Movimiento, interacción y visor | `Assets/Scripts/Player/` y `Assets/Scripts/Camera/` |
-| Menús y HUD | `Assets/Editor/HospitalUI.cs` y `Assets/Scripts/Managers/UIManager.cs` |
+| Paredes, salas y aberturas | `Assets/Editor/HospitalShell.cs` |
+| Escaleras, barandas y rampas | `Assets/Editor/HospitalStairs.cs` |
+| Mobiliario, notas, sangre, casilleros y props | `Assets/Editor/HospitalWards.cs` |
+| Luces, niebla y perfiles de postprocesado | `Assets/Editor/HospitalLighting.cs` |
+| Puertas con seguro, teclados, paneles y llave | `Assets/Editor/HospitalLocks.cs` |
+| Lógica de acertijos y notas | `Assets/Scripts/Puzzles/` |
+| Movimiento, cámara, batería y efectos visuales | `Assets/Scripts/Player/` y `Assets/Scripts/Camera/` |
+| IA de Sebastián, animaciones, casilleros y ambiente | `Assets/Scripts/Environment/` |
+| Menús, HUD, brillo y flujo de victoria/derrota | `Assets/Editor/HospitalUI.cs`, `Assets/Scripts/UI/` y `Assets/Scripts/Managers/` |
 
-Las escenas se entregan guardadas. **Ecos → Reconstruir escenas del hospital** sirve para aplicar cambios en los scripts de montaje del editor. Reemplaza las dos escenas, así que guarda en Git cualquier ajuste manual antes de usar esa opción.
+Las escenas ya vienen armadas. Si editas los scripts de `Assets/Editor/`, puedes regenerarlas desde el menú superior con **Ecos → Reconstruir escenas del hospital**. Ojo que eso pisa `MainMenu.unity` y `HospitalNivel1.unity`, así que conviene guardar en Git cualquier cambio hecho a mano en escena antes de correrlo.
 
-## Prueba del recorrido
+## Prueba de recorrido
 
-Con `HospitalNivel1` abierta y fuera del modo de juego, elige **Ecos → Probar recorrido completo**. Suelta el ratón y el teclado durante la prueba. El personaje prueba los bloqueos, activa el visor, recorre las escaleras en ambos sentidos y abre el expediente. La prueba sale del modo de juego y deja un informe en `Recorrido.log`.
+Con `HospitalNivel1` abierta y sin estar en modo Play, está la opción **Ecos → Probar recorrido completo**. Durante la prueba no conviene mover el mouse ni tocar teclas; el script recorre las plantas, prueba puertas, visión nocturna y escaleras, y al terminar deja un resumen en `Recorrido.log`.
 
-## Recursos
+## Créditos y archivos
 
-Los modelos y sonidos proceden del proyecto original. Conserva [la licencia de los modelos y el audio](Assets/Models/LICENSE_Models_Audio.txt) y [los créditos de las grabaciones](Assets/Audio/CREDITS_AudioSources.md). Los materiales de superficie y sus mapas de relieve se incluyen en `Assets/Materials` y `Assets/Textures`.
+Las licencias y fuentes de modelos y audios usados están en [LICENSE_Models_Audio.txt](Assets/Models/LICENSE_Models_Audio.txt) y [CREDITS_AudioSources.md](Assets/Audio/CREDITS_AudioSources.md). Los materiales, shaders y texturas del hospital y del modelo de Sebastián están en `Assets/Materials`, `Assets/Shaders` y `Assets/Textures`.
