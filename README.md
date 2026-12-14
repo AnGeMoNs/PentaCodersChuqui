@@ -32,31 +32,3 @@ Juego de terror en primera persona hecho en Unity, ambientado en el hospital aba
 ## Sebastián y escondites
 
 Sebastián no molesta en el primer piso para dejar aprender los controles tranquilo, pero desde el piso 2 empieza a rondar y cada planta se vuelve más agresivo: sube su velocidad, detecta desde más lejos (sobre todo si corres o llevas la visión nocturna encendida) y pega más fuerte por golpe (25 de daño en el piso 2, 35 en el 3, 50 en el 4 y 70 en la morgue). Si tu vida llega a 0 pierdes la partida.
-
-En los cinco pisos hay casilleros metálicos donde te puedes esconder presionando `E`. Adentro puedes mirar por las rendijas y prender la visión nocturna para ver si ya pasó de largo, pero si te vio meterte al casillero te va a sacar a la fuerza.
-
-## Dónde está cada cosa
-
-La escena `HospitalNivel1` tiene las cinco plantas (a alturas 0, 4, 8, 12 y 16 metros) y las cuatro escaleras. En el editor puedes prender o apagar cada piso desde la jerarquía. En partida, `WardVisibility` se encarga de mostrar solo las plantas cercanas al jugador manteniendo el estado de puertas, notas, pilas y acertijos.
-
-| Qué modificar | Archivo o carpeta |
-| --- | --- |
-| Paredes, salas y aberturas | `Assets/Editor/HospitalShell.cs` |
-| Escaleras, barandas y rampas | `Assets/Editor/HospitalStairs.cs` |
-| Mobiliario, notas, sangre, casilleros y props | `Assets/Editor/HospitalWards.cs` |
-| Luces, niebla y perfiles de postprocesado | `Assets/Editor/HospitalLighting.cs` |
-| Puertas con seguro, teclados, paneles y llave | `Assets/Editor/HospitalLocks.cs` |
-| Lógica de acertijos y notas | `Assets/Scripts/Puzzles/` |
-| Movimiento, cámara, batería y efectos visuales | `Assets/Scripts/Player/` y `Assets/Scripts/Camera/` |
-| IA de Sebastián, animaciones, casilleros y ambiente | `Assets/Scripts/Environment/` |
-| Menús, HUD, brillo y flujo de victoria/derrota | `Assets/Editor/HospitalUI.cs`, `Assets/Scripts/UI/` y `Assets/Scripts/Managers/` |
-
-Las escenas ya vienen armadas. Si editas los scripts de `Assets/Editor/`, puedes regenerarlas desde el menú superior con **Ecos → Reconstruir escenas del hospital**. Ojo que eso pisa `MainMenu.unity` y `HospitalNivel1.unity`, así que conviene guardar en Git cualquier cambio hecho a mano en escena antes de correrlo.
-
-## Prueba de recorrido
-
-Con `HospitalNivel1` abierta y sin estar en modo Play, está la opción **Ecos → Probar recorrido completo**. Durante la prueba no conviene mover el mouse ni tocar teclas; el script recorre las plantas, prueba puertas, visión nocturna y escaleras, y al terminar deja un resumen en `Recorrido.log`.
-
-## Créditos y archivos
-
-Las licencias y fuentes de modelos y audios usados están en [LICENSE_Models_Audio.txt](Assets/Models/LICENSE_Models_Audio.txt) y [CREDITS_AudioSources.md](Assets/Audio/CREDITS_AudioSources.md). Los materiales, shaders y texturas del hospital y del modelo de Sebastián están en `Assets/Materials`, `Assets/Shaders` y `Assets/Textures`.
